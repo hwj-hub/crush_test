@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e11d48">
+<title>짝사랑·썸 호감도 테스트 · 그 사람도 나를 좋아할까? — 썸 구별법·호감 신호 16가지 (무료)</title>
+<meta name="description" content="그 사람이 나에게 보이는 행동 16가지(연락·눈빛·시간 내기·나에게만 하는 행동)로 호감도를 %로 알려 줍니다. 아는 사이·친구·호감·썸·고백 타이밍 다섯 단계, 보인 신호와 아직 안 보인 신호, 다음 한 걸음까지. 회사·오래된 친구·소개팅처럼 사이에 따라 무게를 달리 계산하고, 친절인지 호감인지도 가려 줍니다. 별명은 이 기기에만 남고 회원가입 없이 무료.">
+<meta property="og:title" content="짝사랑·썸 호감도 테스트 — 그 사람도 나를 좋아할까?">
+<meta property="og:description" content="16문항, 2분. 호감도 % + 썸 단계 + 보인 신호·안 보인 신호 + 고백 타이밍까지.">
+<meta property="og:type" content="website">
+<!-- 링크 미리보기 그림: 스크래퍼는 절대 주소만 읽으므로 배포 주소로 적는다. 그림은 make_thumbnail.py 가 만든 og-image.png(1200×630) -->
+<meta property="og:image" content="https://hwj-hub.github.io/crush_test/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="짝사랑·썸 호감도 테스트 — 차오르는 하트 게이지와 썸 단계">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%92%98%3C/text%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  color-scheme:light dark;
+  --bg:#fdf6f6; --card:#fff; --card2:#fffafb; --fg:#1f1d2b; --muted:#5d5a6e; --line:#f3e2e6;
+  --accent:#e11d48; --accent2:#f97316; --afg:#fff;
+  --tp0:#16a34a; --tp1:#0d9488; --tp2:#ca8a04; --tp3:#ea580c; --tp4:#e11d48; --tp5:#9d174d;
+  --lv0:#16a34a; --lv1:#ca8a04; --lv2:#ea580c; --lv3:#dc2626;
+  --ok:#0f766e; --okbg:#e6f3f1; --warn:#b45309; --warnbg:#fef4e6; --danger:#c81e1e; --dangerbg:#fdecec;
+  --info:#475569; --infobg:#eef1f6;
+  --shadow:0 1px 2px rgba(36,24,16,.05),0 8px 24px -14px rgba(36,24,16,.32);
+  --r:16px;
+}
+@media (prefers-color-scheme:dark){
+ :root{
+  --bg:#141014; --card:#1f1a1f; --card2:#1a161a; --fg:#efedf7; --muted:#b4b0c6; --line:#3a2e36;
+  --accent:#fb7185; --accent2:#fdba74; --afg:#4c0519;
+  --tp0:#4ade80; --tp1:#2dd4bf; --tp2:#facc15; --tp3:#fb923c; --tp4:#fb7185; --tp5:#f472b6;
+  --lv0:#4ade80; --lv1:#facc15; --lv2:#fb923c; --lv3:#f87171;
+  --ok:#34d399; --okbg:#0f2a22; --warn:#fbbf24; --warnbg:#2a2110; --danger:#f87171; --dangerbg:#2c1414;
+  --info:#c3ccd8; --infobg:#1f242e;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -16px rgba(0,0,0,.8);
+ }
+}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",Roboto,sans-serif;
+  -webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px calc(70px + env(safe-area-inset-bottom))}
+.hide{display:none !important}
+.nw{white-space:nowrap}
+
+/* ══ 광고 슬롯 ══ 자리만 비워 두고 화면 폭에 맞는 크기를 AD 가 채운다.
+   크기를 미리 잡아 두어 광고가 늦게 떠도 화면이 밀리지 않는다(애드핏: 광고 공간은 고정되어야 함) */
+.ad-slot{display:flex;align-items:center;justify-content:center;margin:10px auto;max-width:100%}
+.ad-top{width:320px;height:50px;max-width:100%}
+.ad-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);
+  border-radius:8px;background:var(--card2);color:var(--muted);font-size:11px;letter-spacing:.08em;font-weight:600}
+/* ── 인앱 브라우저 안내 띠 ── 앱 안 WebView 는 파일을 내려받지 못한다 */
+.iabar{display:none;align-items:center;gap:10px;margin:10px 0 0;padding:11px 12px;border-radius:12px;
+  background:var(--warnbg);border:1px solid color-mix(in srgb,var(--warn) 34%,transparent);line-height:1.5}
+body.inapp .iabar{display:flex}
+.iabar .ia-t{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;color:var(--fg)}
+.iabar .ia-t small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.iabar .ia-go{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:800;color:#fff;border:0;border-radius:999px;
+  padding:9px 14px;min-height:38px;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+@media (prefers-color-scheme:dark){.iabar .ia-go{color:var(--afg)}}
+/* 닫기는 휴대폰에서 누르기 쉽게 36px(터치 대상 최소) */
+.iabar .ia-x{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;
+  color:var(--muted);font:inherit;font-size:12px;line-height:1;cursor:pointer}
+/* ── 앱 안에서 열었을 때 막는 창 ── 토스트(z-index 99)보다는 아래에 둔다 */
+.iamodal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:18px;
+  background:rgba(8,14,20,.72);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+body.ia-lock{overflow:hidden}
+body.ia-lock .iamodal{display:flex}
+body.ia-lock .wrap{pointer-events:none}
+.iasheet{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  width:100%;max-width:420px;max-height:92vh;overflow:auto;padding:22px 18px 16px;text-align:center}
+.iasheet .iaic{font-size:34px;line-height:1;margin-bottom:10px}
+.iasheet h2{font-size:17.5px;font-weight:800;letter-spacing:-.02em;margin:0 0 10px;line-height:1.45}
+.iap{font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.7;margin:0 0 14px}
+.iap b{color:var(--fg);font-weight:800}
+.iasteps{text-align:left;margin:0 0 16px;padding:12px 14px 12px 32px;border-radius:12px;background:var(--card2);
+  font-size:13px;font-weight:600;color:var(--muted);line-height:1.7}
+.iasteps li+li{margin-top:5px}
+.iasteps b{color:var(--fg);font-weight:800}
+.iabtn{display:block;width:100%;font:inherit;font-size:15px;font-weight:800;color:#fff;border:0;border-radius:12px;
+  padding:14px;min-height:52px;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.iabtn{color:var(--afg)}}
+.iafine{margin:12px 0 0;font-size:12px;font-weight:600;color:var(--muted);line-height:1.6}
+.iafine button{font:inherit;font-size:12px;font-weight:700;color:var(--muted);background:none;border:0;padding:6px 8px;
+  text-decoration:underline;cursor:pointer;min-height:36px}
+.dwarn{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--warnbg);font-size:12.5px;font-weight:700;line-height:1.6}
+/* 문장 속 단추라 줄 높이는 그대로 두고(음수 여백) 누르는 면만 넓힌다 */
+.dwarn button{font:inherit;font-size:12.5px;font-weight:800;color:var(--accent);background:none;border:0;padding:9px 2px;margin:-9px 0;
+  text-decoration:underline;cursor:pointer}
+.ad-lab{display:block;text-align:center;font-size:9.5px;font-weight:700;letter-spacing:.14em;color:var(--muted);opacity:.7;margin:12px 0 -4px}
+body.no-ad .ad-slot,.ad-none{display:none !important}
+/* PC 옆 칸 맨 위 320×50 (좁은 화면에서는 숨긴다) */
+@media (max-width:979px){#ad-side{display:none}}
+@media (min-width:980px){#ad-side{margin:14px auto 0}}
+
+/* ── 하단 오버형 ── 콘텐츠를 가리지 않도록 본문 아래 여백을 같이 늘린다(애드핏: 콘텐츠를 덮는 배치 금지).
+   문항에 답하는 중·결과 카드를 보는 중에는 띄우지 않는다 — 핵심 행동 중 광고 노출 금지 조항 */
+#anchor{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:center;justify-content:center;
+  background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 22px -14px rgba(0,0,0,.55);
+  padding:8px 4px calc(8px + env(safe-area-inset-bottom));transform:translateY(120%);
+  /* 내려가 있어도 「광고」 라벨(top:-11px)과 닫기(top:-38px)는 바 위쪽에 붙어 있어 화면에 걸쳐 보인다 → 통째로 감춘다.
+     미끄러져 내려간 뒤(.22s) 감추고, 올라올 때는 바로 보이게 한다.
+     ins 는 바가 올라온 뒤에 preload 로 만들므로 애드핏 보임 검사와는 무관하다 */
+  visibility:hidden;pointer-events:none;transition:transform .22s,visibility 0s linear .22s}
+#anchor.on{transform:none;visibility:visible;pointer-events:auto;transition:transform .22s,visibility 0s}
+#anchor .ad-slot{margin:0}
+#anchor .amk{position:absolute;left:10px;top:-11px;font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--muted);
+  background:var(--card);border:1px solid var(--line);border-radius:5px;padding:0 5px;line-height:15px}
+/* 닫기는 광고 영역 밖에 둔다 — 광고 안에 닫기 버튼을 넣는 것은 금지(오클릭 방지) */
+#anchor .axl{position:absolute;right:6px;top:-38px;width:36px;height:36px;border-radius:50%;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;line-height:1;box-shadow:var(--shadow)}
+#anchor .axl::before{content:'';position:absolute;inset:-6px}
+body.anch .wrap{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
+body.anch #toast{bottom:calc(118px + env(safe-area-inset-bottom))}
+@media (min-width:980px){#anchor{display:none}}
+
+/* ── 저장 완료 카드 ── 화면을 덮지 않고 본문 흐름 안에 펼친다(애드핏: 콘텐츠를 덮거나 가리는 영역에 광고 배치 금지) */
+#doneCard{border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+#doneCard .ad-lab{margin-top:16px}
+.dmsg{margin:0 0 10px;font-size:14px;font-weight:700;line-height:1.6}
+.dsteps{margin:0;padding:0 0 0 20px;font-size:13px;font-weight:600;line-height:1.75;color:var(--muted)}
+.dsteps b{color:var(--fg);font-weight:800}
+
+
+/* ══════════ 머리 ══════════ */
+header{text-align:center;padding:16px 0 2px}
+.logo{display:inline-flex;align-items:center;gap:10px;margin:0;font-size:23px;font-weight:800;letter-spacing:-.02em}
+.logo .ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:18px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:var(--shadow)}
+.tag{margin:6px 0 0;font-size:13.5px;font-weight:600;color:var(--muted)}
+.tag b{color:var(--fg)}
+
+/* ══════════ 틀 ══════════ */
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:6px}
+@media (min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+  .side{position:sticky;top:12px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 16px;margin:0 0 14px}
+@media (min-width:600px){.card{padding:22px 22px}}
+.card h2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.card h3{font-size:15px;font-weight:800;margin:18px 0 8px}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+
+/* ══════════ 단추 ══════════ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:14.5px;font-weight:800;
+  min-height:46px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--fg);cursor:pointer}
+.btn:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.btn.pri{border:0;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.btn.pri{color:var(--afg)}}
+.btn.big1{width:100%;min-height:54px;font-size:16.5px}
+.btn:focus-visible,.opt:focus-visible,.mini:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:2px}
+.mini{font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;
+  padding:6px 12px;min-height:36px;cursor:pointer}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.actions .btn{flex:1 1 150px}
+
+/* ══════════ 시작 카드 ══════════ */
+.lead{margin:0 0 14px;font-size:14px;font-weight:600;line-height:1.7;color:var(--muted)}
+.lead b{color:var(--fg)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;padding:0;list-style:none;font-size:12.5px;font-weight:700;color:var(--muted)}
+.facts li::before{content:'✓ ';color:var(--ok)}
+.last{margin:14px 0 0;padding:11px 13px;border-radius:12px;background:var(--infobg);font-size:13px;font-weight:700;line-height:1.6}
+.last button{font:inherit;font-size:13px;font-weight:800;color:var(--accent);background:none;border:0;padding:8px 2px;margin:-8px 0;text-decoration:underline;cursor:pointer}
+
+/* ══════════ 문항 카드 ══════════ */
+.qtop{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.qbar{flex:1 1 auto;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.qbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
+.qnum{flex:0 0 auto;font-size:13px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.qarea{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:99px;margin:0 0 8px;
+  background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+.qhint{margin:0 0 6px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.qtext{margin:0 0 16px;min-height:3.2em;font-size:19px;font-weight:800;line-height:1.55;letter-spacing:-.02em}
+@media (min-width:600px){.qtext{font-size:20.5px}}
+.qrow{display:flex;align-items:center;gap:14px;margin:4px 0 16px}
+.qrow .qtext{margin:0;flex:1;min-width:0;display:flex;align-items:center}
+.qill{position:relative;flex:0 0 auto;width:76px;height:76px;border-radius:22px;display:grid;place-items:center;
+  font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;animation:qpop .35s ease-out}
+.qill .m{font-size:42px;line-height:1}
+.qill .b{position:absolute;right:-6px;bottom:-6px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  font-size:18px;line-height:1;background:var(--card);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+@keyframes qpop{from{transform:scale(.82);opacity:.2}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.qill{animation:none}}
+@media (max-width:380px){.qill{width:64px;height:64px;border-radius:18px}.qill .m{font-size:36px}}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:15.5px;font-weight:800;
+  min-height:52px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);color:var(--fg);cursor:pointer}
+.opt .dot{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
+.opt .em{flex:0 0 auto;font-size:24px;line-height:1;width:28px;text-align:center;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}
+.opt .pips{margin-left:auto;display:flex;gap:3px;flex:0 0 auto}
+.opt .pips i{width:7px;height:16px;border-radius:3px;background:var(--line)}
+.opt .k{margin-left:8px;font-size:11px;font-weight:700;color:var(--muted);opacity:.75}
+@media (hover:none){.opt .k{display:none}}
+.opt:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.opt.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.opt.on .dot{border-color:var(--accent);background:var(--accent)}
+.opt.on .dot::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff}
+.qnav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+
+/* ══════════ 결과 카드 ══════════ */
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.lvl{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:14px 0 4px}
+.lvl .badge{font-size:14px;font-weight:900;padding:5px 12px;border-radius:99px;color:#fff;background:var(--lvc,var(--lv0))}
+@media (prefers-color-scheme:dark){.lvl .badge{color:#1a1208}}
+.lvl .sc{font-size:15px;font-weight:800}
+.lvl .sc b{font-size:22px;font-variant-numeric:tabular-nums}
+.lsum{margin:6px 0 0;font-size:14.5px;font-weight:600;line-height:1.7}
+.type{display:flex;gap:12px;align-items:flex-start;margin:16px 0 0;padding:14px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+.type{align-items:center}
+.type .te{flex:0 0 auto;width:96px;height:96px;border-radius:22px;background:radial-gradient(circle at 50% 40%,#fff7ed,#fee2e2);display:grid;place-items:center}
+@media (prefers-color-scheme:dark){.type .te{background:radial-gradient(circle at 50% 40%,#4a1d14,#2c100c)}}
+.type .te svg{width:88px;height:88px;display:block}
+.type .te svg{animation:tbob 2.6s ease-in-out infinite}
+@keyframes tbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.type .te svg{animation:none}}
+.type h3{margin:0 0 4px;font-size:17px}
+.type p{margin:0;font-size:13.5px;font-weight:600;line-height:1.7;color:var(--muted)}
+.bars{display:grid;gap:12px;margin:6px 0 0}
+.bar .bt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13.5px;font-weight:800}
+.bar .bt span{font-size:12px;font-weight:700;color:var(--muted)}
+.bar .bt b{font-variant-numeric:tabular-nums}
+.bar .tr{position:relative;height:12px;border-radius:99px;background:var(--line);margin-top:5px;overflow:hidden}
+.bar .tr i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:var(--bc,var(--lv0));transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar .tr::after{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:var(--card);opacity:.9}
+.bnote{margin:8px 0 0;font-size:12px;font-weight:600;color:var(--muted);line-height:1.6}
+.tips{margin:6px 0 0;padding:0;list-style:none;counter-reset:t}
+.tips li{position:relative;padding:10px 0 10px 34px;border-bottom:1px dashed var(--line);font-size:14px;font-weight:600;line-height:1.65}
+.tips li:last-child{border-bottom:0}
+.tips li::before{counter-increment:t;content:counter(t);position:absolute;left:0;top:10px;width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+@media (prefers-color-scheme:dark){.tips li::before{color:var(--afg)}}
+.tips a{color:var(--accent);font-weight:800}
+.help{margin:16px 0 0;padding:13px 14px;border-radius:14px;background:var(--dangerbg);border:1px solid color-mix(in srgb,var(--danger) 30%,transparent);
+  font-size:13.5px;font-weight:600;line-height:1.7}
+.help.soft{background:var(--warnbg);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.help b{font-weight:900}
+.help ul{margin:6px 0 0;padding:0 0 0 18px}
+.help a{color:inherit;font-weight:900}
+.cmp{margin:14px 0 0;padding:11px 13px;border-radius:12px;background:var(--infobg);font-size:13.5px;font-weight:700;line-height:1.6}
+.cmp .up{color:var(--danger)} .cmp .dn{color:var(--ok)}
+.disc{margin:14px 0 0;font-size:12px;font-weight:600;color:var(--muted);line-height:1.65}
+
+/* 강점·조심할 점 */
+.two{display:grid;gap:4px 16px}
+@media (min-width:600px){.two{grid-template-columns:1fr 1fr}}
+ul.chk{margin:6px 0 0;padding:0;list-style:none}
+ul.chk li{position:relative;padding:7px 0 7px 26px;font-size:14px;font-weight:600;line-height:1.6;border-bottom:1px dashed var(--line)}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:'✓';position:absolute;left:4px;top:7px;font-weight:900;color:var(--ok)}
+ul.chk.warn li::before{content:'!';left:8px;color:var(--warn)}
+.hist .he{flex:0 0 auto;font-size:16px;line-height:1;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}
+
+/* 친구가 보낸 결과 */
+#friendCard{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.fhi{margin:0 0 4px;font-size:13px;font-weight:800;color:var(--accent)}
+
+/* ══════════ 옆 칸 ══════════ */
+.hist{margin:0;padding:0;list-style:none}
+.hist li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px;font-weight:700}
+.hist li:last-child{border-bottom:0}
+.hist .hd{flex:0 0 auto;width:76px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hist .hb{flex:1 1 auto;height:9px;border-radius:99px;background:var(--line);overflow:hidden}
+.hist .hb i{display:block;height:100%;border-radius:99px}
+.hist .hs{flex:0 0 auto;width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.how dl{margin:0;font-size:13px;line-height:1.6}
+.how dt{font-weight:800;margin-top:8px}
+.how dt:first-child{margin-top:0}
+.how dd{margin:2px 0 0;color:var(--muted);font-weight:600}
+.lvls{margin:10px 0 0;padding:0;list-style:none;font-size:12.5px;font-weight:700}
+.lvls li{display:flex;align-items:center;gap:8px;padding:4px 0}
+.lvls i{width:12px;height:12px;border-radius:4px;flex:0 0 auto}
+
+/* ══════════ 안내 글 ══════════ */
+#info .card p,#info .card li{font-size:14.5px;line-height:1.8}
+#info .card p{margin:0 0 10px}
+#info ul,#info ol{padding-left:20px;margin:0 0 10px}
+.tbl{overflow-x:auto;margin:0 0 12px}
+.tbl table{border-collapse:collapse;width:100%;min-width:520px;font-size:13.5px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.6}
+.tbl th{background:var(--card2);font-weight:800;white-space:nowrap}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-size:15px;font-weight:800;padding:10px 0;min-height:44px;line-height:1.5}
+.faq details p{margin:0 0 10px;font-size:14px;line-height:1.8;color:var(--muted);font-weight:600}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{display:inline-flex;align-items:center;min-height:40px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card2);color:var(--fg);font-size:13.5px;font-weight:700;text-decoration:none}
+.rel a:hover{border-color:var(--accent)}
+footer{text-align:center;font-size:12px;font-weight:600;color:var(--muted);padding:6px 0 18px;line-height:1.7}
+
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:99;max-width:min(92vw,460px);
+  padding:11px 16px;border-radius:12px;background:#1f1b17;color:#fff;font-size:13.5px;font-weight:700;line-height:1.5;
+  box-shadow:0 10px 30px -10px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.bar .tr i,.qbar i,.mdot{transition:none}}
+@media print{.ad-slot,#anchor,.iabar,header .tag,.actions,.side,#info,footer{display:none !important}}
+
+/* 친구와 견주기 */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px 10px;margin:12px 0 0;padding:14px;border-radius:14px;
+  background:color-mix(in srgb,var(--accent) 7%,var(--card));border:1.5px dashed color-mix(in srgb,var(--accent) 40%,transparent)}
+.vs .vp{text-align:center;min-width:0}
+.vs .vp small{display:block;font-size:12px;font-weight:800;color:var(--muted)}
+.vs .vp b{display:block;font-size:30px;font-weight:900;font-variant-numeric:tabular-nums}
+.vs .vp.me b{color:var(--accent)}
+.vs .vp span{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.vs .vx{font-size:14px;font-weight:900;color:var(--accent2)}
+.vs .vl{grid-column:1 / -1;margin:4px 0 0;text-align:center;font-size:14.5px;font-weight:700}
+.bar .tb{font-style:normal;font-size:11px;font-weight:900;color:#fff;background:var(--accent);padding:2px 7px;border-radius:99px;margin-left:4px;vertical-align:1px}
+@media (prefers-color-scheme:dark){.bar .tb{color:var(--afg)}}
+
+/* ══════════ 짝사랑·썸 호감도 테스트 전용 ══════════ */
+.heart .hb0{fill:#fff}
+@media (prefers-color-scheme:dark){.heart .hb0{fill:#2a2230}}
+.heart .hw{animation:wave 2.4s linear infinite}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(-30px)}}
+@media (prefers-reduced-motion:reduce){.heart .hw{animation:none}}
+/* 시작 카드 하트 넷 */
+.hearts{display:flex;justify-content:center;gap:8px;margin:0 0 12px}
+.hearts span{width:60px;height:58px;display:block;animation:hbob 2.4s ease-in-out infinite}
+.hearts svg{width:100%;height:100%;display:block}
+@keyframes hbob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.hearts span{animation:none}}
+/* 시작 카드 입력 */
+.field{margin:0 0 14px}
+.flab{display:block;font-size:14px;font-weight:800;margin:0 0 8px}
+.flab em{font-style:normal;font-weight:700;color:var(--muted);font-size:12.5px}
+.fsub{display:block;margin:6px 0 0;font-size:12px;font-weight:600;color:var(--muted);line-height:1.6}
+.ctxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:7px;border-radius:14px;transition:box-shadow .2s}
+.ctxg.need{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent)}
+.cb{display:flex;align-items:center;gap:7px;min-height:48px;padding:8px 11px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--card2);color:var(--fg);font:inherit;font-size:14px;font-weight:800;cursor:pointer;text-align:left}
+.cb .ce{font-size:20px;line-height:1;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}
+.cb.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,var(--card))}
+.cb:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:2px}
+#nameIn{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);
+  font:inherit;font-size:16px;font-weight:700}
+#nameIn:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+
+/* 문항 그림 바탕 — 갈래마다 색 */
+.qill.p-ct{background:linear-gradient(145deg,#e0f2fe,#bae6fd)}
+.qill.p-bd{background:linear-gradient(145deg,#fef3c7,#fde68a)}
+.qill.p-tm{background:linear-gradient(145deg,#d1fae5,#a7f3d0)}
+.qill.p-sp{background:linear-gradient(145deg,#ffe4e6,#fecdd3)}
+@media (prefers-color-scheme:dark){
+  .qill.p-ct{background:linear-gradient(145deg,#0c3a52,#082c40)}
+  .qill.p-bd{background:linear-gradient(145deg,#463a10,#362c08)}
+  .qill.p-tm{background:linear-gradient(145deg,#0f3a2c,#0a2c20)}
+  .qill.p-sp{background:linear-gradient(145deg,#4a1424,#380d1a)}}
+.qarea.g-ct{color:#0369a1}.qarea.g-bd{color:#b45309}.qarea.g-tm{color:#047857}.qarea.g-sp{color:#be123c}
+@media (prefers-color-scheme:dark){.qarea.g-ct{color:#7dd3fc}.qarea.g-bd{color:#fcd34d}.qarea.g-tm{color:#6ee7b7}.qarea.g-sp{color:#fda4af}}
+.opt .ot{flex:1;min-width:0;line-height:1.45}
+.opt.unk{min-height:46px;font-size:14px;font-weight:700;color:var(--muted);border-style:dashed;background:transparent}
+.opt.unk.on{color:var(--fg)}
+
+/* 결과 머리 — 하트 게이지 + 호감도 */
+.hero{display:flex;align-items:center;gap:16px;margin:8px 0 6px;padding:16px;border-radius:18px;
+  background:color-mix(in srgb,var(--agc,var(--accent)) 9%,var(--card));border:1.5px solid color-mix(in srgb,var(--agc,var(--accent)) 30%,transparent)}
+#fBody .hero{display:flex;padding:14px;margin-top:4px}
+#fBody .hart{width:100px;height:96px}
+.hart{flex:0 0 auto;width:124px;height:119px}
+.hart svg{width:100%;height:100%;display:block;animation:hbob 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.hart svg{animation:none}}
+.htx{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.htx small{flex:0 0 100%;font-size:14px;font-weight:800;color:var(--muted)}
+.htx .hp{font-size:28px;font-weight:900;line-height:1}
+.htx .hp b{font-size:64px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.htx .badge{flex:0 0 auto;margin-top:8px;font-size:14px;font-weight:900;color:#fff;padding:6px 13px;border-radius:99px}
+@media (max-width:380px){.hart{width:92px;height:88px}.htx .hp b{font-size:50px}}
+
+/* 다섯 단계 사다리 */
+.ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:10px 0 2px;padding:0;list-style:none}
+.ladder li{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;border-radius:12px;background:var(--card2);
+  border:1px solid var(--line);text-align:center;opacity:.62}
+.ladder li i{font-style:normal;font-size:20px;line-height:1.1;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}
+.ladder li span{font-size:11px;font-weight:800;line-height:1.3}
+.ladder li small{font-size:10px;font-weight:700;color:var(--muted)}
+.ladder li.on{opacity:1;border:2px solid var(--sc);background:color-mix(in srgb,var(--sc) 13%,var(--card));transform:translateY(-2px)}
+.ladder li.on span{color:var(--sc)}
+@media (prefers-color-scheme:dark){.ladder li.on span{color:var(--fg)}}
+
+/* 갈래 막대 */
+.bar .bl{display:inline-flex;align-items:center;gap:6px}
+.bar .be{font-style:normal;font-size:17px;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}
+.bar .tr::after{display:none}
+.ctxn{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--infobg);font-size:13px;font-weight:600;line-height:1.65;color:var(--muted)}
+.ctxn b{color:var(--fg);font-weight:800}
+.ctxn .conf{display:block;margin-top:4px;font-size:12px}
+
+/* 신호 칩 */
+#rSig h3 small{font-size:12px;font-weight:700;color:var(--muted);margin-left:4px}
+.sigs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+.sigs li{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;font-size:13px;font-weight:800;line-height:1.35}
+.sigs li span{font-size:16px;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}
+.sigs li b{color:#e11d48}
+.sigs .s3{background:#ffe4e6;color:#9f1239}
+.sigs .s2{background:#fce7f3;color:#9d174d}
+.sigs .s0{background:var(--card2);color:var(--muted);border:1px dashed var(--line)}
+.sigs .s0 span{filter:grayscale(1);opacity:.6}
+.sigs .su{background:var(--infobg);color:var(--info)}
+@media (prefers-color-scheme:dark){.sigs .s3{background:#4a1424;color:#ffe4e6}.sigs .s2{background:#4a1436;color:#fce7f3}.sigs li b{color:#fda4af}}
+
+/* 친구와 견주기 */
+.vs .vp svg{width:62px;height:60px;display:block;margin:4px auto}
+.vs .vp b{font-size:26px}
+
+/* 옆 칸 */
+.hist .hn{flex:0 1 auto;min-width:0;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist .hd{width:58px}
+.hist .hs{width:42px}
+.sladder{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.sladder li{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:color-mix(in srgb,var(--sc) 10%,var(--card));
+  border-left:4px solid var(--sc);font-size:13px}
+.sladder i{font-style:normal;font-size:17px;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}
+.sladder b{font-weight:800}
+.sladder small{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--muted)}
+.keys{margin:0;padding:0;list-style:none}
+.keys li{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px;line-height:1.45}
+.keys li:last-child{border-bottom:0}
+.keys i{font-style:normal;font-size:19px;line-height:1.2;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}
+.keys b{display:block;font-weight:800}
+.keys small{display:block;font-size:11.5px;font-weight:600;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- 인앱 브라우저 안내 띠 — 앱 안에서는 결과 그림 저장이 막힐 수 있다(테스트·링크 복사는 앱 안에서도 된다) -->
+<div class="iabar" id="iabar" role="note">
+  <div class="ia-t"><span id="iaMsg">앱 안에서는 결과 그림 저장이 안 될 수 있어요.</span><small id="iaSub">테스트와 결과 링크 복사는 그대로 돼요.</small></div>
+  <button class="ia-go" id="iaGo" type="button">다른 브라우저로 열기</button>
+  <button class="ia-x" id="iaX" type="button" aria-label="안내 닫기">✕</button>
+</div>
+<!-- 광고 자리 ① 맨 위 · 320×50 (모바일·PC 같은 크기) -->
+<div class="ad-slot ad-top" id="ad-top"></div>
+
+<header>
+  <h1 class="logo"><span class="ico" aria-hidden="true">💘</span>짝사랑·썸 호감도 테스트</h1>
+  <p class="tag"><b>호감 신호 16가지</b> · 그 사람도 나를 좋아할까? 썸인지 친절인지, <b>고백 타이밍</b>까지</p>
+</header>
+
+<div class="grid">
+<main id="main">
+  <!-- ══════════ 친구가 보낸 결과 (#r=) ══════════ -->
+  <section class="card hide" id="friendCard" aria-live="polite">
+    <p class="fhi">친구가 보낸 썸 호감도 결과</p>
+    <div id="fBody"></div>
+    <button class="btn pri big1" id="fGo" type="button" style="margin-top:16px">나도 내 썸 확인하기</button>
+  </section>
+
+  <!-- ══════════ 시작 ══════════ -->
+  <section class="card" id="startCard">
+    <h2>그 사람도 나를 좋아할까?</h2>
+    <div class="hearts" aria-hidden="true" id="startArt"></div>
+    <p class="lead">마음에 둔 사람을 한 명 떠올려 주세요. 연락하는 모습, 눈빛과 몸짓, 나를 위해 시간을 내는지, 나에게만 하는 행동이 있는지 — <b>그 사람이 실제로 한 행동 16가지</b>를 고르면 <b>호감도 %</b>와 지금 <b>썸 단계</b>, 다음에 해 볼 한 걸음을 알려 드려요.</p>
+    <div class="field">
+      <span class="flab">1. 두 사람은 어떻게 알게 된 사이인가요?</span>
+      <div class="ctxg" id="ctxG" role="radiogroup" aria-label="알게 된 사이"></div>
+      <small class="fsub">사이에 따라 신호의 무게가 달라요. 회사·오래된 친구는 「나에게만 하는 행동」을 더 크게 봐요.</small>
+    </div>
+    <div class="field">
+      <label class="flab" for="nameIn">2. 그 사람을 뭐라고 부를까요? <em>(선택)</em></label>
+      <input id="nameIn" type="text" maxlength="8" autocomplete="off" placeholder="비워 두면 「그 사람」" enterkeyhint="go">
+      <small class="fsub">문항에 이 별명이 들어가요. 이 기기에만 남고, 결과 링크와 그림에는 넣지 않아요.</small>
+    </div>
+    <button class="btn pri big1" id="startBtn" type="button">호감도 테스트 시작</button>
+    <ul class="facts"><li>16문항 · 약 2분</li><li>「모르겠어요」도 괜찮아요</li><li>회원가입 없음</li><li>답은 이 기기에만</li></ul>
+    <div class="last hide" id="lastBox"></div>
+  </section>
+
+  <!-- ══════════ 문항 ══════════ -->
+  <section class="card hide" id="qCard" aria-live="polite">
+    <div class="qtop"><div class="qbar" aria-hidden="true"><i id="qBar"></i></div><span class="qnum" id="qNum">1 / 16</span></div>
+    <span class="qarea" id="qArea"></span>
+    <p class="qhint" id="qHint">요즘 그 사람 모습에 가장 가까운 것을 골라 주세요</p>
+    <div class="qrow" id="qRow"><div class="qill" id="qIll" aria-hidden="true"></div><p class="qtext" id="qText"></p></div>
+    <div class="opts" id="opts" role="radiogroup" aria-labelledby="qText"></div>
+    <div class="qnav"><button class="mini" id="qBack" type="button">← 이전 문항</button><button class="mini" id="qQuit" type="button">처음으로</button></div>
+  </section>
+
+  <!-- ══════════ 결과 ══════════ -->
+  <section class="card hide" id="resCard" aria-live="polite">
+    <div class="rhead"><span>💘 썸 호감도 결과</span><span id="rDate"></span></div>
+    <div class="hero" id="rHero"></div>
+    <div id="rLadder"></div>
+    <div id="rDesc"></div>
+    <div id="rNote"></div>
+    <div id="rGap"></div>
+    <div class="cmp hide" id="rCmp"></div>
+
+    <h3>어디서 호감이 보였을까?</h3>
+    <div class="bars" id="rBars"></div>
+    <p class="ctxn" id="rCtx"></p>
+
+    <div id="rSig"></div>
+
+    <h3>👣 다음 한 걸음</h3>
+    <div id="rTips"></div>
+
+    <div class="actions">
+      <button class="btn pri" id="saveImg" type="button">결과 그림 저장</button>
+      <button class="btn" id="copyLink" type="button">결과 링크 복사</button>
+      <button class="btn" id="copyText" type="button">결과 글 복사</button>
+    </div>
+    <div class="actions" style="margin-top:8px"><button class="mini" id="retry" type="button">같은 사람으로 다시 하기</button><button class="mini" id="again" type="button">처음으로 · 다른 사람</button></div>
+    <p class="disc">이 테스트는 흔히 호감 신호로 꼽히는 행동을 모아 점수로 정리한 재미용·참고용 도구예요. 사람마다 표현 방식이 달라서 점수가 높아도 아닐 수 있고, 낮아도 마음이 있을 수 있어요. 그 사람의 마음은 그 사람만 알아요. 상대가 대답을 피하거나 거리를 둔다면 그 뜻을 존중해 주세요.</p>
+  </section>
+
+  <!-- 광고 자리 ③ 완료 카드 · 300×250 — 결과 그림을 저장한 뒤에만 본문에 펼친다(화면을 덮지 않는다) -->
+  <section class="card hide" id="doneCard" aria-live="polite">
+    <h2><span>✅ 저장 완료</span><button class="mini" id="doneX" type="button">닫기</button></h2>
+    <p class="dmsg" id="doneMsg"></p>
+    <ol class="dsteps" id="doneSteps"></ol>
+    <div class="dwarn hide" id="doneInapp">앱 안에서는 그림 저장이 안 될 수 있어요. <button type="button" id="doneGo">다른 브라우저로 열기</button></div>
+    <div id="doneAd"><span class="ad-lab">광고</span><div class="ad-slot" id="ad-done"></div></div>
+  </section>
+</main>
+
+<aside class="side">
+  <!-- 광고 자리 ② PC 옆 칸 맨 위 · 320×50 (휴대폰에서는 숨김) -->
+  <div class="ad-slot" id="ad-side"></div>
+  <section class="card" id="histCard">
+    <h2><span>지난 결과</span><button class="mini hide" id="histClear" type="button">기록 지우기</button></h2>
+    <div id="histBody"></div>
+  </section>
+  <section class="card how">
+    <h2>썸 다섯 단계</h2>
+    <ol class="sladder" id="sideLadder"></ol>
+    <h3 style="margin:16px 0 6px;font-size:13.5px">결과를 크게 가르는 신호 다섯</h3>
+    <ul class="keys" id="sideKey"></ul>
+  </section>
+</aside>
+</div>
+
+<div id="info">
+<section class="card" id="guide">
+  <h2>썸일까, 그냥 친절일까? — 썸 구별법</h2>
+  <p>짝사랑을 하면 상대의 작은 행동 하나에도 마음이 흔들려요. 답장이 빨랐다는 이유로 설레고, 하루 답이 없으면 「나한테 관심 없나?」 싶죠. 그런데 <b>답장 속도나 친절 하나만으로는 호감인지 알기 어려워요.</b> 원래 연락이 빠르고 누구에게나 다정한 사람도 많거든요.</p>
+  <p>그래서 이 테스트는 신호를 <b>네 갈래</b>로 나눠 봅니다. ① 먼저 연락하고 나에 대해 묻는지(<b>연락</b>), ② 눈이 마주치고 내 곁으로 오는지(<b>눈빛·몸짓</b>), ③ 바빠도 나를 위해 시간을 내는지(<b>시간 내기</b>), ④ 다른 사람에게는 안 하는 행동이 있는지(<b>나에게만</b>). 한 갈래만 높을 때보다 <b>네 갈래가 고르게 높을 때</b> 썸일 가능성이 커요.</p>
+  <p>썸과 친절을 가르는 가장 큰 차이는 네 번째, <b>「나에게만」</b>이에요. 모두에게 똑같이 친절한 사람이라면 다른 신호가 많아도 호감이라기보다 성격일 수 있어요. 테스트에서 「모두에게 똑같이 친절해요」를 고르고 「나에게만」 점수가 낮으면 따로 알려 드리는 이유예요.</p>
+</section>
+
+<section class="card">
+  <h2>호감 신호 16가지 — 갈래와 무게</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>갈래</th><th>살펴보는 신호</th><th>사이별 무게</th></tr></thead>
+    <tbody id="infoTbl"></tbody>
+  </table></div>
+  <p>남자가 좋아할 때 하는 행동, 여자가 좋아할 때 하는 행동을 따로 찾는 분이 많지만, 위 신호들은 성별과 상관없이 공통으로 꼽히는 것들이에요. 표현이 서툰 사람은 연락보다 시간 내기로, 수줍은 사람은 말보다 기억하고 챙겨 주는 행동으로 마음을 드러내기도 해요. 그래서 한 가지 신호가 없다고 실망하기보다 <b>네 갈래를 함께</b> 보는 게 좋아요.</p>
+</section>
+
+<section class="card">
+  <h2>고백 타이밍은 언제가 좋을까?</h2>
+  <ul>
+    <li><b>둘이 만나는 게 자연스러워졌을 때</b> — 여럿이 아니라 둘이 만나자고 했을 때 흔쾌히 나오고, 먼저 약속을 잡기도 한다면 좋은 때예요.</li>
+    <li><b>「나에게만」 신호가 보일 때</b> — 말투·장난이 나에게만 다르거나, 내가 다른 사람 이야기를 하면 신경 쓰는 티를 낸다면 마음이 있을 가능성이 커요.</li>
+    <li><b>헤어질 때 다음 약속이 잡힐 때</b> — 오늘이 즐거웠다는 가장 솔직한 표현이에요.</li>
+    <li><b>피해야 할 때</b> — 상대가 연애 중이거나 다른 사람이 좋다고 말했을 때, 답장을 계속 피할 때, 회사에서 업무로만 엮인 사이일 때는 서두르지 않는 게 좋아요.</li>
+  </ul>
+  <p>고백은 메시지보다 얼굴을 보고, 길게 설명하기보다 짧고 분명하게 하는 쪽이 마음이 잘 전해져요. 그리고 어떤 대답이든 상대의 선택을 존중해 주세요.</p>
+</section>
+
+<section class="card">
+  <h2>결과는 이렇게 계산해요</h2>
+  <ul>
+    <li><b>16문항</b> — 문항마다 보기 넷이 호감 신호의 세기 0~3점에 대응해요. 보기 순서는 문항마다 섞여 있어요. 「아직 잘 모르겠어요」는 점수에서 뺍니다.</li>
+    <li><b>갈래 점수</b> = 그 갈래에서 고른 점수의 합 ÷ (3 × 답한 문항 수) × 100.</li>
+    <li><b>호감도</b> = 네 갈래 점수의 가중 평균. 무게는 두 사람이 알게 된 사이에 따라 달라요(위 표의 「사이별 무게」).</li>
+    <li><b>다섯 단계</b> — 0~24% 아직은 아는 사이 · 25~44% 편한 친구 사이 · 45~59% 호감이 싹트는 중 · 60~79% 썸 타는 중 · 80% 이상 고백해도 될 타이밍.</li>
+    <li><b>예외</b> — 「연애 중이거나 다른 사람이 좋다고 말했어요」를 고르면 다른 신호가 많아도 44%(편한 친구 사이)까지만 보여 드려요.</li>
+  </ul>
+  <p>예를 들어 학교·동아리 사이에서 연락 75%, 눈빛·몸짓 67%, 시간 내기 58%, 나에게만 50%라면 호감도는 (75+67+58+50) ÷ 4 = 63%(썸 타는 중)이에요. 같은 답이라도 회사 사이라면 「나에게만」의 무게가 커져서 (75×20 + 67×25 + 58×25 + 50×30) ÷ 100 = 61%가 됩니다.</p>
+</section>
+
+<section class="card faq">
+  <h2>자주 묻는 질문</h2>
+  <details><summary>카톡 답장이 느리면 관심이 없는 건가요?</summary>
+    <p>꼭 그렇지는 않아요. 일이 바쁘거나 원래 연락을 잘 안 하는 사람도 많아요. 답장 속도보다 「늦으면 이유를 말해 주는지」, 「대화가 이어지게 질문을 하는지」가 더 좋은 신호예요. 이 테스트도 연락을 네 갈래 중 하나로만 봐요.</p></details>
+  <details><summary>남자와 여자의 호감 신호는 다른가요?</summary>
+    <p>표현 방식은 사람마다 다르지만, 먼저 연락하기·시간 내기·나에게만 다른 태도 같은 핵심 신호는 성별과 상관없이 비슷해요. 그래서 이 테스트는 남녀를 나누지 않아요.</p></details>
+  <details><summary>점수가 낮게 나왔어요. 포기해야 할까요?</summary>
+    <p>낮은 점수는 「지금은 아직 신호가 적다」는 뜻이지 「가능성이 없다」는 뜻이 아니에요. 서로 알아 갈 시간이 짧았을 수도 있어요. 결과의 「다음 한 걸음」을 해 보고 몇 주 뒤에 같은 별명으로 다시 해 보면 변화를 비교해 드려요. 다만 상대가 계속 피하거나 불편해한다면 그 뜻을 존중해 주세요.</p></details>
+  <details><summary>할 때마다 점수가 달라요.</summary>
+    <p>그날 있었던 일이 답에 영향을 주기 때문에 자연스러운 일이에요. 「잘 모르겠어요」가 많으면 더 크게 흔들려요. 한 번의 점수보다 여러 번 해 본 흐름을 보는 게 좋아요.</p></details>
+  <details><summary>그 사람 별명은 어디에 저장되나요?</summary>
+    <p>이 기기의 브라우저 저장소에만 남고 어디로도 보내지 않아요. 결과 링크와 결과 그림에도 별명은 넣지 않아서, 친구에게 보여 줘도 누구인지 드러나지 않아요. 「기록 지우기」로 언제든 지울 수 있어요.</p></details>
+  <details><summary>친구에게 결과 링크를 보내면 무엇이 보이나요?</summary>
+    <p>링크에는 16개 문항의 답과 두 사람이 알게 된 사이 종류만 들어 있어요. 친구는 호감도와 단계, 갈래별 점수를 볼 수 있고, 친구도 테스트를 마치면 두 사람의 썸 온도를 나란히 보여 줘요.</p></details>
+</section>
+
+<section class="card">
+  <h2>같이 보면 좋은 도구</h2>
+  <div class="rel"><a href="https://hwj-hub.github.io/attachment_test/" target="_blank" rel="noopener">연애 애착 유형 테스트</a><a href="https://hwj-hub.github.io/love_language_test/" target="_blank" rel="noopener">사랑의 언어 테스트</a><a href="https://hwj-hub.github.io/name_compatibility/" target="_blank" rel="noopener">이름궁합 테스트</a><a href="https://hwj-hub.github.io/blood_type_test/" target="_blank" rel="noopener">혈액형 성격 테스트</a><a href="https://hwj-hub.github.io/tarot_card/" target="_blank" rel="noopener">타로카드 뽑기</a><a href="https://hwj-hub.github.io/balance_game/" target="_blank" rel="noopener">밸런스 게임</a></div>
+</section>
+</div>
+
+<footer>짝사랑·썸 호감도 테스트 · 무료 · 회원가입 없음 · 답과 별명은 서버로 보내지 않습니다<br>재미용·참고용 테스트예요. 그 사람의 마음은 그 사람만 알아요.</footer>
+</div>
+
+<!-- 앱 안(네이버·카카오톡 등) 안내 창 -->
+<div class="iamodal" id="iaModal" role="dialog" aria-modal="true" aria-labelledby="iaTitle">
+  <div class="iasheet">
+    <div class="iaic">📱</div>
+    <h2 id="iaTitle">앱 안에서는 그림 저장이 안 될 수 있습니다</h2>
+    <p class="iap" id="iaDesc"></p>
+    <ol class="iasteps" id="iaSteps"></ol>
+    <button class="iabtn" id="iaGo2" type="button">크롬에서 열기</button>
+    <p class="iafine"><button type="button" id="iaStay">그냥 볼게요</button></p>
+  </div>
+</div>
+<!-- 광고 자리 ④ 하단 오버형 · 320×50 — 아래쪽 안내 글을 읽는 구간에서만 올라오고, 문항·결과를 보는 중에는 내려가 있습니다. -->
+<div id="anchor"><span class="amk">광고</span><div class="ad-slot" id="ad-anchor"></div>
+  <button class="axl" id="anchorX" type="button" aria-label="광고 닫기">✕</button></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/* ════════════════════════════════════════════════════════════
+   짝사랑·썸 호감도 테스트 — 라이브러리 없이 순수 JS, 서버 없음
+   그 사람의 행동 16가지(연락·눈빛·몸짓·시간 내기·나에게만) → 호감도 % · 썸 다섯 단계 · 보인/안 보인 신호 · 다음 한 걸음
+   알게 된 사이별 무게 · 친구 결과와 견주기 · 결과 그림 PNG · 결과 링크(#r=, 별명 없음) · 지난 결과(localStorage)
+   ════════════════════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = s => String(s).replace(/[&<>"']/g, c => ESC[c]);
+let toastT = 0;
+function toast(msg, ms) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms || 2600);
+}
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ── 받침 따라 조사 ── 그 사람 별명 뒤 조사(은·는·이·가…)를 맞춘다 */
+function hasBatchim(s) {
+  const c = String(s).trim().slice(-1); const code = c.charCodeAt(0);
+  if (code >= 0xAC00 && code <= 0xD7A3) return (code - 0xAC00) % 28 !== 0;
+  if (/[0-9]/.test(c)) return '0136789'.indexOf(c) >= 0;
+  if (/[a-z]/i.test(c)) return /[lmnr]/i.test(c);
+  return false;
+}
+const josa = (s, a, b) => s + (hasBatchim(s) ? a : b);
+
+function copyText(text, okMsg) {
+  const done = () => toast(okMsg || '복사했어요.');
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done)); return; }
+  } catch (e) { /* 아래로 */ }
+  fallbackCopy(text, done);
+}
+const canvasBlob = (cv, type, q) => new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('toBlob')), type || 'image/png', q));
+function download(blob, name) {
+  if (IA.on) { downloadInApp(blob, name); return; }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem('crush_test.' + k) || 'null'); localStorage.setItem('crush_test.' + k, JSON.stringify(v)); } catch (e) { return null; } }
+
+const baseUrl = () => location.href.split('#')[0].split('?')[0];
+function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
+/* ════════════════════════════════════════════════════════════
+   문항·단계·조언 데이터
+   짝사랑·썸 호감도 테스트 (16문항)
+      · 그 사람이 나에게 보이는 행동 16가지 — 네 갈래(연락·몸짓·시간 내기·나에게만) × 4
+      · 보기 넷은 호감 신호의 세기 0~3점, 「아직 잘 모르겠어요」는 점수에서 뺀다
+      · 갈래 점수 = 그 갈래 점수 합 ÷ (3 × 답한 문항 수) × 100
+      · 호감도 = 갈래 점수의 가중 평균. 무게는 「어떻게 알게 된 사이인가」에 따라 달라진다
+        (회사·오래된 친구는 친절·연락이 원래 많아 「나에게만」을 크게 본다)
+   ════════════════════════════════════════════════════════════ */
+
+const AREA_ORDER = ['ct', 'bd', 'tm', 'sp'];
+const AREAS = {
+  ct: { n: '연락', e: '💬', c: '#0ea5e9', long: '연락·대화' },
+  bd: { n: '눈빛·몸짓', e: '👀', c: '#f59e0b', long: '눈빛·몸짓' },
+  tm: { n: '시간 내기', e: '🗓️', c: '#10b981', long: '시간 내기' },
+  sp: { n: '나에게만', e: '🎯', c: '#e11d48', long: '나에게만 하는 행동' }
+};
+
+/* 어떻게 알게 된 사이인가 — 무게(연락·몸짓·시간·나에게만)와 결과에 붙는 한마디 */
+const CTX_ORDER = ['s', 'w', 'm', 'f', 'o'];
+const CTX = {
+  s: { n: '학교·동아리', e: '🏫', w: [25, 25, 25, 25],
+       t: '학교·동아리는 자주 마주쳐서 몸짓과 「여럿 있을 때 나에게 오는가」가 잘 보이는 자리예요. 네 갈래를 같은 무게로 봤어요.' },
+  w: { n: '회사·알바', e: '💼', w: [20, 25, 25, 30],
+       t: '회사·알바에서는 빠른 답장과 친절이 업무 매너일 수 있어요. 그래서 「나에게만」 갈래를 더 크게 봤어요. 마음을 전하는 건 일 바깥에서 둘이 만나는 사이가 된 다음이 안전해요.' },
+  m: { n: '소개팅·모임', e: '💌', w: [30, 20, 30, 20],
+       t: '소개팅·모임에서 만난 사이는 「연락이 이어지는가」와 「다음 약속이 잡히는가」가 가장 큰 신호라 연락과 시간 내기를 크게 봤어요.' },
+  f: { n: '오래된 친구', e: '👫', w: [15, 25, 25, 35],
+       t: '오래된 친구는 원래 연락이 잦고 편해서 연락 점수는 작게 봤어요. 친구일 때와 달라진 점 — 꾸미고 오기, 질투, 둘만의 약속 — 이 핵심 신호예요.' },
+  o: { n: '온라인·앱', e: '📱', w: [35, 10, 30, 25],
+       t: '온라인에서 알게 된 사이는 몸짓을 보기 어려워 그 갈래를 작게 봤어요. 영상 통화나 실제 만남으로 이어지는지가 다음 신호예요.' }
+};
+
+/* 문항 — o[점수] = [보기 글, 보기 그림], s = 신호 이름(결과의 「보인 신호·아직 안 보인 신호」에 쓴다)
+   {N} {N은} {N이} {N과} {N의} 는 그 사람 별명(없으면 「그 사람」)과 맞는 조사로 바뀐다 */
+const QS = [
+  { g: 'ct', il: ['📱', '💬'], s: '답장이 빨라요', q: '내가 보낸 메시지에 {N은} 보통 언제 답하나요?',
+    o: [['하루가 넘거나, 읽고도 답이 없을 때가 많아요', '📭'], ['몇 시간 뒤에 짧게 와요', '⏳'], ['대개 한두 시간 안에 와요', '💬'], ['바빠도 금방 오고, 늦으면 이유를 말해 줘요', '⚡']] },
+  { g: 'bd', il: ['👀', '✨'], s: '자주 눈이 마주쳐요', q: '여럿이 있을 때 {N과} 눈이 마주치는 일은?',
+    o: [['거의 없어요', '😶'], ['다른 사람과 마주치는 정도예요', '😐'], ['자주 마주쳐요', '👀'], ['자주 마주치고, 그때마다 웃어요', '😊']] },
+  { g: 'tm', il: ['📅', '🗓️'], s: '만나자면 시간을 내요', q: '내가 만나자고 하면 {N은}?',
+    o: [['바쁘다며 미루고, 다른 날도 말하지 않아요', '🙅'], ['여럿이 만나는 자리면 와요', '👥'], ['둘이서도 시간을 맞춰 와요', '🤝'], ['바로 좋다고 하고, 날짜까지 먼저 정해요', '🙆']] },
+  { g: 'sp', il: ['💝', '🎯'], s: '나에게만 달라요', q: '{N이} 나를 대하는 태도, 다른 사람에게와 비교하면?',
+    o: [['다른 사람에게 더 다정해요', '🙃'], ['모두에게 똑같이 친절해요', '😇'], ['나에게 조금 더 다정해요', '☺️'], ['말투도 장난도 나에게만 확실히 달라요', '💝']] },
+  { g: 'ct', il: ['📲', '💬'], s: '먼저 연락해요', q: '{N이} 먼저 연락해 오는 일은?',
+    o: [['거의 없어요. 늘 내가 먼저예요', '🙊'], ['용건이 있을 때만 와요', '📋'], ['가끔 별일 없이도 와요', '🙂'], ['「뭐 해?」 같은 연락이 자주 와요', '💌']] },
+  { g: 'bd', il: ['🪑', '✨'], s: '내 곁으로 와요', q: '여럿이 모일 때 {N은} 어디쯤 있나요?',
+    o: [['늘 멀찍이 떨어져 있어요', '↔️'], ['그때그때 아무 데나요', '🎲'], ['내 근처에 있을 때가 많아요', '📍'], ['일부러 내 옆자리로 와요', '🪑']] },
+  { g: 'tm', il: ['☕', '🗓️'], s: '먼저 만나자고 해요', q: '{N이} 먼저 만나자고 한 적은?',
+    o: [['한 번도 없어요', '🚫'], ['여럿이 모일 때 불러 줘요', '📣'], ['둘이 밥이나 커피를 하자고 한 적 있어요', '☕'], ['자주, 영화·전시처럼 데이트 같은 곳으로요', '🎬']] },
+  { g: 'sp', il: ['🎁', '🎯'], s: '내 말을 기억해요', q: '내가 지나가듯 한 말을 {N이} 기억하나요?',
+    o: [['금방 잊어요', '💨'], ['큰일만 기억해요', '📌'], ['사소한 것도 가끔 기억해요', '🧠'], ['좋아하는 것·일정을 기억해 챙겨 줘요', '🎁']] },
+  { g: 'ct', il: ['❓', '💬'], s: '나에 대해 궁금해해요', q: '대화할 때 {N은} 나에 대해 묻나요?',
+    o: [['대답만 하고 대화가 끊겨요', '🔚'], ['가끔 「너는?」 하고 되물어요', '↩️'], ['대화가 이어지게 질문을 해요', '🗨️'], ['내 하루와 취향을 꼬치꼬치 궁금해해요', '🔍']] },
+  { g: 'bd', il: ['😆', '✨'], s: '내 말에 잘 웃어요', q: '내가 한 말에 {N의} 반응은?',
+    o: [['무덤덤해요', '😑'], ['예의상 웃어 줘요', '🙂'], ['잘 웃고 맞장구쳐요', '😄'], ['별말 아닌데도 크게 웃고, 나중에 다시 꺼내요', '🤣']] },
+  { g: 'tm', il: ['👋', '🗓️'], s: '헤어질 때 아쉬워해요', q: '같이 있다 헤어질 때 {N은}?',
+    o: [['바로 각자 가요', '🚶'], ['평소처럼 인사하고 가요', '👋'], ['데려다주거나 조금 더 있자고 해요', '🚏'], ['「다음엔 어디 갈까?」 하고 다음 약속을 잡아요', '🔜']] },
+  { g: 'sp', il: ['💘', '🎯'], s: '내 연애에 관심 있어요', q: '연애 이야기가 나오면 {N은}?',
+    o: [['연애 중이거나, 다른 사람이 좋다고 말했어요', '💔'], ['그런 이야기는 잘 하지 않아요', '🤐'], ['내 이상형이나 연애 여부를 물어봐요', '💭'], ['내가 다른 사람 이야기를 하면 신경 쓰는 티를 내요', '😤']] },
+  { g: 'ct', il: ['🌙', '💬'], s: '밤·주말에도 이야기해요', q: '밤늦게나 주말에도 {N과} 이야기가 이어지나요?',
+    o: [['평일 낮, 필요할 때만 이야기해요', '🏢'], ['주말엔 용건이 있을 때만요', '📅'], ['주말에도 사소한 이야기를 나눠요', '☕'], ['자기 전까지 이어지고 「잘 자」 인사를 해요', '😴']] },
+  { g: 'bd', il: ['👔', '✨'], s: '만날 때 신경 써요', q: '나를 만나는 날 {N의} 모습은?',
+    o: [['평소와 다른 점이 없어요', '👕'], ['가끔 깔끔해 보여요', '🧼'], ['만나는 날엔 신경 쓴 티가 나요', '💇'], ['새 옷·향수까지 확실히 꾸미고 와요', '✨']] },
+  { g: 'tm', il: ['⏰', '🗓️'], s: '바빠도 시간을 내요', q: '{N이} 바쁠 때, 나와의 시간은?',
+    o: [['늘 뒤로 밀려요', '📉'], ['한가할 때만 만나요', '🛋️'], ['바빠도 짧게라도 시간을 내요', '⏱️'], ['나를 위해 일부러 일정을 비워 둬요', '🗓️']] },
+  { g: 'sp', il: ['🤫', '🎯'], s: '속 이야기를 해요', q: '{N은} 자기 이야기를 나에게 얼마나 하나요?',
+    o: [['거의 하지 않아요', '🧱'], ['가벼운 이야기만 해요', '🌤️'], ['고민도 털어놓아요', '🤲'], ['다른 사람에게 안 한 속 이야기까지 해요', '🤫']] }
+];
+const N_Q = QS.length;
+const Q_TAKEN = 11;   /* 「연애 중이거나 다른 사람이 좋다고 말했어요」(0점)를 고르면 따로 알려 준다 */
+const Q_KIND = 3;     /* 「모두에게 똑같이 친절해요」(1점) — 친절인지 호감인지 구별 */
+
+/* 보기 순서 — 문항 번호로 정해지는 고정 섞기(같은 문항은 늘 같은 순서). 「모르겠어요」는 늘 맨 아래 */
+function optOrder(i) {
+  let s = ((i + 11) * 2654435761) % 2147483648;
+  const arr = [0, 1, 2, 3];
+  for (let j = arr.length - 1; j > 0; j--) {
+    s = (s * 1103515245 + 12345) % 2147483648;
+    const k = Math.floor(s / 65536) % (j + 1);
+    const t = arr[j]; arr[j] = arr[k]; arr[k] = t;
+  }
+  return arr;
+}
+
+/* 다섯 단계 — 호감도 % 로 정한다 */
+const STAGES = [
+  { min: 80, k: 'go', e: '💘', n: '고백해도 될 타이밍', c: '#e11d48', soft: '#ffe4e6',
+    d: '연락·만남·나에게만 하는 행동까지 호감 신호가 고르게 보여요. 그냥 친절한 사람이라면 이렇게 많은 신호가 한꺼번에 나오기 어려워요. 이제는 신호를 더 모으기보다 마음을 전할 때예요.',
+    tips: ['둘만 만나는 자리에서 얼굴을 보고 짧고 분명하게 말해 보세요. 메시지 고백보다 표정과 목소리가 함께 전해져요.',
+           '「너랑 있으면 좋아. 우리 만나 볼래?」처럼 질문으로 끝나는 말이 상대도 답하기 쉬워요.',
+           '답을 바로 못 들어도 재촉하지 말고 생각할 시간을 주세요. 기다려 주는 모습도 큰 신호예요.'] },
+  { min: 60, k: 'some', e: '💗', n: '썸 타는 중', c: '#db2777', soft: '#fce7f3',
+    d: '호감 신호가 꽤 많이 보여요. 친구에게 하는 친절을 넘어선 행동이 섞여 있어요. 다만 아직 비어 있는 갈래가 있어서, 확실한 확인이 한두 번 더 있으면 좋아요.',
+    tips: ['둘이서만 만나는 약속을 한 번 더 잡아 보세요. 흔쾌히 나오면 그 자체로 큰 신호예요.',
+           '「요즘 너랑 얘기하는 게 제일 재밌어」처럼 가벼운 마음 표현을 던지고 반응을 살펴보세요.',
+           '「다음에 같이 ○○ 가자」처럼 구체적인 약속을 꺼내 보세요. 날짜까지 잡히면 한 단계 가까워진 거예요.'] },
+  { min: 45, k: 'sprout', e: '🌱', n: '호감이 싹트는 중', c: '#16a34a', soft: '#dcfce7',
+    d: '좋은 감정이 있는 건 분명해 보여요. 다만 친한 사람에게 하는 친절과 아직 구별되지 않는 신호가 섞여 있어요. 조급해하지 않고 시간을 쌓으면 달라질 수 있는 단계예요.',
+    tips: ['대화 횟수부터 늘려 보세요. 먼저 묻고, 그 사람이 한 이야기를 기억해 두었다가 다시 꺼내 보세요.',
+           '여럿이 만나는 자리를 둘이 만나는 짧은 자리(커피 30분)로 조금씩 옮겨 보세요.',
+           '2~3주 뒤에 다시 해 보고 점수가 오르는지 비교해 보세요.'] },
+  { min: 25, k: 'friend', e: '🙂', n: '편한 친구 사이', c: '#0891b2', soft: '#cffafe',
+    d: '사이는 좋고 편하지만, 아직은 친구에게 하는 행동이 더 많아 보여요. 지금 고백하면 상대가 놀랄 수 있는 단계예요.',
+    tips: ['고백보다 먼저, 나를 다르게 볼 기회를 만들어 주세요. 평소와 다른 모습, 둘만의 약속이 그 시작이에요.',
+           '부담 주지 않는 선에서 먼저 연락하고, 답이 이어지는지 지켜보세요.',
+           '상대가 계속 거리를 둔다면 그것도 하나의 대답이에요. 내 마음을 지키는 것도 중요해요.'] },
+  { min: 0, k: 'ice', e: '🧊', n: '아직은 아는 사이', c: '#6366f1', soft: '#e0e7ff',
+    d: '지금은 호감 신호가 거의 보이지 않아요. 싫어서라기보다 아직 서로를 잘 모르는 사이일 가능성이 커요.',
+    tips: ['인사와 짧은 대화부터 자연스럽게 늘려 보세요.',
+           '공통 관심사(수업·취미·일)를 찾아 이야기할 거리를 만드세요.',
+           '답이 계속 없거나 피한다면 한 걸음 물러서 주세요. 상대의 마음을 존중하는 것도 매력이에요.'] }
+];
+const stageOf = p => STAGES.find(s => p >= s.min);
+
+/* 가장 낮은 갈래를 채우는 법 */
+const WEAK_TIP = {
+  ct: '연락 신호가 가장 약해요. 「이거 봤어?」처럼 짧고 답하기 쉬운 말로 대화를 열고, 답이 오는 속도와 길이를 보세요.',
+  bd: '눈빛·몸짓 신호가 가장 약해요. 만났을 때 눈이 마주치는지, 내 쪽으로 오는지 살펴보세요. 만날 일이 적다면 만날 기회부터 만들어요.',
+  tm: '시간 내기 신호가 가장 약해요. 부담 없는 짧은 약속을 먼저 제안해 보세요. 흔쾌히 나오면 큰 신호예요.',
+  sp: '「나에게만」 신호가 가장 약해요. 누구에게나 친절한 사람일 수 있어요. 나에게만 하는 행동이 있는지 조금 더 지켜보세요.'
+};
+
+/* 옆 칸 — 결과를 크게 가르는 신호 다섯 */
+const KEY_SIGNS = [
+  ['💝', '나에게만 다른 말투·장난', '모두에게 친절한 사람과 나를 좋아하는 사람을 가르는 가장 큰 차이'],
+  ['☕', '먼저 둘이 만나자고 하기', '여럿이 아닌 「둘」이 핵심'],
+  ['🔜', '헤어질 때 다음 약속 잡기', '오늘이 좋았다는 가장 솔직한 표현'],
+  ['🎁', '지나가듯 한 말 기억하기', '관심이 있어야 기억에 남아요'],
+  ['😤', '내 연애·주변 사람에 신경 쓰기', '질투는 숨기기 어려운 신호']
+];
+
+/* ════════════════════════════════════════════════════════════
+   테스트 진행 · 채점 · 결과 화면
+   답은 문항마다 0~3(호감 신호 세기) 또는 9(아직 잘 모르겠어요)
+   ════════════════════════════════════════════════════════════ */
+const UNK = 9;
+const S = { i: 0, ans: [], res: null, busy: false, friend: null, ctx: '', name: '' };
+
+/* ── 그 사람 별명 · 조사 ── */
+const cleanName = s => String(s || '').replace(/[<>"'&#{}\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 8);
+const nameOf = n => cleanName(n) || '그 사람';
+const JOSA = { '은': ['은', '는'], '는': ['은', '는'], '이': ['이', '가'], '가': ['이', '가'], '과': ['과', '와'], '와': ['과', '와'], '을': ['을', '를'], '를': ['을', '를'] };
+function fillN(t, n) {
+  const nm = nameOf(n);
+  return t.replace(/\{N(은|는|이|가|과|와|을|를|의)?\}/g, (m, j) => !j ? nm : j === '의' ? nm + '의' : josa(nm, JOSA[j][0], JOSA[j][1]));
+}
+
+/* ── 채점 ── [16개 답] + 사이(ctx)만 있으면 나머지는 모두 계산된다 — 받은 링크(#r=)와 지난 결과도 이 길로 */
+function makeRes(ans, ctx) {
+  ctx = CTX[ctx] ? ctx : 's';
+  const area = {};
+  AREA_ORDER.forEach(g => { area[g] = { sum: 0, n: 0, pct: null }; });
+  ans.forEach((v, i) => { if (v >= 0 && v <= 3) { const A = area[QS[i].g]; A.sum += v; A.n++; } });
+  let ws = 0, tot = 0;
+  AREA_ORDER.forEach((g, k) => {
+    const A = area[g];
+    if (A.n) { A.pct = Math.round(A.sum / (3 * A.n) * 100); ws += CTX[ctx].w[k]; tot += CTX[ctx].w[k] * A.sum / (3 * A.n) * 100; }
+  });
+  const known = ans.filter(v => v >= 0 && v <= 3).length;
+  const raw = ws ? Math.round(tot / ws) : 0;
+  const taken = ans[Q_TAKEN] === 0;
+  const p = taken ? Math.min(raw, 44) : raw;
+  const avgCB = ((area.ct.pct || 0) + (area.bd.pct || 0)) / 2;
+  const kind = !taken && ans[Q_KIND] === 1 && avgCB >= 55 && (area.sp.pct === null || area.sp.pct < 55);
+  const ks = AREA_ORDER.filter(g => area[g].pct !== null);
+  let weak = ks.length ? ks.reduce((a, b) => area[b].pct < area[a].pct ? b : a) : null;
+  /* 갈래끼리 10%p 넘게 벌어졌을 때만 「가장 약함」을 짚는다 */
+  if (weak && Math.max.apply(null, ks.map(g => area[g].pct)) - area[weak].pct < 10) weak = null;
+  const strong = [], seen = [], miss = [], unk = [];
+  ans.forEach((v, i) => {
+    if (v === 3) strong.push(i); else if (v === 2) seen.push(i); else if (v === 0) miss.push(i); else if (v === UNK) unk.push(i);
+  });
+  return { ans: ans.slice(), ctx, area, p, raw, taken, kind, known, weak, strong, seen, miss, unk, st: stageOf(p),
+           conf: known >= 14 ? '높음' : known >= 10 ? '보통' : '낮음' };
+}
+
+/* ── 시작 카드 ── */
+function initStart() {
+  $('ctxG').innerHTML = CTX_ORDER.map(k => '<button type="button" class="cb" role="radio" aria-checked="false" data-ctx="' + k + '"><span class="ce" aria-hidden="true">' + CTX[k].e + '</span>' + CTX[k].n + '</button>').join('');
+  $('ctxG').addEventListener('click', e => { const b = e.target.closest('.cb'); if (b) pickCtx(b.dataset.ctx); });
+  $('startBtn').addEventListener('click', startTest);
+  $('nameIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); startTest(); } });
+  $('startArt').innerHTML = [18, 46, 66, 88].map((p, i) => '<span style="animation-delay:' + (i * 0.2) + 's">' + heartArt(p, STAGES.find(s => p >= s.min).c) + '</span>').join('');
+  showLast();
+}
+function pickCtx(k) {
+  S.ctx = k;
+  $('ctxG').querySelectorAll('.cb').forEach(b => { const on = b.dataset.ctx === k; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  $('ctxG').classList.remove('need');
+}
+function showLast() {
+  const h = hist();
+  const box = $('lastBox');
+  if (!h.length) { box.classList.add('hide'); return; }
+  const r = h[h.length - 1], res = makeRes(r.a, r.c);
+  box.innerHTML = '지난번(' + fmtD(r.d) + ') ' + esc(nameOf(r.n)) + ' 호감도 <b>' + res.p + '%</b> · ' + res.st.e + ' ' + res.st.n +
+    '. 같은 별명으로 다시 해 보면 얼마나 달라졌는지 비교해 드려요. <button type="button" id="lastSee">지난 결과 보기</button>';
+  box.classList.remove('hide');
+  $('lastSee').addEventListener('click', () => { S.name = cleanName(r.n); showResult(res, { date: r.d, saved: true }); });
+}
+
+/* ── 문항 ── */
+function startTest() {
+  if (!S.ctx) {
+    $('ctxG').classList.add('need');
+    $('ctxG').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    toast('두 사람이 어떻게 알게 된 사이인지 먼저 골라 주세요.');
+    return;
+  }
+  S.name = cleanName($('nameIn').value);
+  S.i = 0; S.ans = new Array(N_Q);
+  S.res = null;
+  showOnly('q');
+  renderQ();
+  window.scrollTo(0, 0);
+}
+function renderQ() {
+  const cur = S.ans[S.i], Q = QS[S.i], A = AREAS[Q.g];
+  $('qNum').textContent = (S.i + 1) + ' / ' + N_Q;
+  $('qBar').style.width = (S.i / N_Q * 100) + '%';
+  $('qArea').textContent = A.e + ' ' + A.n;
+  $('qArea').className = 'qarea g-' + Q.g;
+  $('qText').textContent = fillN(Q.q, S.name);
+  const box = $('qIll');
+  box.className = 'qill p-' + Q.g;
+  box.innerHTML = '<span class="m">' + Q.il[0] + '</span><span class="b">' + Q.il[1] + '</span>';
+  box.style.animation = 'none'; void box.offsetWidth; box.style.animation = '';
+  $('opts').innerHTML = optOrder(S.i).map((v, j) => '<button class="opt" type="button" role="radio" aria-checked="' + (cur === v) + '" data-v="' + v + '">' +
+    '<span class="em" aria-hidden="true">' + Q.o[v][1] + '</span><span class="ot">' + esc(fillN(Q.o[v][0], S.name)) + '</span>' +
+    '<span class="k" aria-hidden="true">' + (j + 1) + '</span></button>').join('') +
+    '<button class="opt unk" type="button" role="radio" aria-checked="' + (cur === UNK) + '" data-v="' + UNK + '"><span class="em" aria-hidden="true">🤷</span><span class="ot">아직 잘 모르겠어요</span><span class="k" aria-hidden="true">5</span></button>';
+  $('opts').querySelectorAll('.opt').forEach(b => { if (b.getAttribute('aria-checked') === 'true') b.classList.add('on'); });
+  $('qBack').disabled = S.i === 0;
+  $('qBack').style.visibility = S.i === 0 ? 'hidden' : 'visible';
+}
+function answer(v) {
+  v = +v;
+  if (S.busy || !(v === UNK || (v >= 0 && v <= 3))) return;
+  S.ans[S.i] = v;
+  document.querySelectorAll('#opts .opt').forEach(b => { const on = +b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  S.busy = true;
+  /* 고른 칸이 잠깐 보이게 한 뒤 넘긴다 */
+  setTimeout(() => {
+    S.busy = false;
+    if (S.i < N_Q - 1) { S.i++; renderQ(); keepQ('qCard'); }
+    else finish();
+  }, window.__fast ? 0 : 220);
+}
+/* 휴대폰에서 문항 카드가 화면 위로 밀려 있으면 다시 맞춘다 */
+function keepQ(id) {
+  const r = $(id).getBoundingClientRect();
+  if (r.top < 0 || r.top > window.innerHeight * 0.4) $(id).scrollIntoView({ block: 'start' });
+}
+function initQ() {
+  $('opts').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) answer(b.dataset.v); });
+  $('qBack').addEventListener('click', () => { if (S.i > 0 && !S.busy) { S.i--; renderQ(); } });
+  $('qQuit').addEventListener('click', () => { if (S.ans.some(v => v !== undefined) && !confirm('지금까지 고른 답이 지워집니다. 처음으로 갈까요?')) return; showOnly('start'); });
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if ($('qCard').classList.contains('hide')) return;
+    const k = /^[1-5]$/.test(e.key) ? +e.key : 0;
+    const bs = [...document.querySelectorAll('#opts .opt')];
+    if (k && k <= bs.length) { e.preventDefault(); answer(bs[k - 1].dataset.v); }
+    else if (e.key === 'Backspace' && S.i > 0) { e.preventDefault(); S.i--; renderQ(); }
+  });
+}
+const validAns = a => Array.isArray(a) && a.length === N_Q && a.every(v => v === UNK || (v >= 0 && v <= 3));
+function finish() {
+  if (!validAns(S.ans)) { S.i = S.ans.findIndex(v => v === undefined); if (S.i < 0) S.i = 0; showOnly('q'); renderQ(); return; }
+  /* 「모르겠어요」만 잔뜩이면 점수가 0% 로 나와 오해를 산다 — 적어도 6문항은 고르게 한다 */
+  const known = S.ans.filter(v => v !== UNK).length;
+  if (known < 6) {
+    S.i = S.ans.indexOf(UNK); showOnly('q'); renderQ();
+    toast('판단할 신호가 너무 적어요(' + known + '문항). 「모르겠어요」로 답한 문항 중 몇 개만 더 골라 주세요 — 적어도 6문항.', 5200);
+    return;
+  }
+  const d = ymd(new Date());
+  const res = makeRes(S.ans, S.ctx);
+  const prev = lastFor(S.name);
+  addHist({ d, a: res.ans, c: res.ctx, n: S.name });
+  showResult(res, { date: d, prev, friend: S.friend });
+}
+
+/* ── 결과 ── */
+function fmtD(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? (+m[1]) + '. ' + (+m[2]) + '. ' + (+m[3]) + '.' : ''; }
+function heroHTML(res, who) {
+  const T = res.st;
+  return '<div class="hart">' + heartArt(res.p, T.c) + '</div>' +
+    '<div class="htx"><small>' + esc(who) + '</small><span class="hp" style="color:' + T.c + '"><b>' + res.p + '</b>%</span>' +
+    '<span class="badge" style="background:' + T.c + '">' + T.e + ' ' + T.n + '</span></div>';
+}
+function ladderHTML(res) {
+  const cur = res.st.k;
+  return '<ol class="ladder" aria-label="다섯 단계 중 지금 단계">' + STAGES.slice().reverse().map(s =>
+    '<li class="' + (s.k === cur ? 'on' : '') + '" style="--sc:' + s.c + '"><i aria-hidden="true">' + s.e + '</i><span>' + s.n + '</span><small>' + s.min + '%~</small></li>').join('') + '</ol>';
+}
+function barHTML(g, res) {
+  const A = res.area[g], w = CTX[res.ctx].w[AREA_ORDER.indexOf(g)];
+  const weak = res.weak === g;
+  return '<div class="bar" style="--bc:' + AREAS[g].c + '"><div class="bt"><span class="bl"><i class="be" aria-hidden="true">' + AREAS[g].e + '</i>' + AREAS[g].n +
+    (weak ? ' <em class="tb">가장 약함</em>' : '') + '</span><span>' + (A.pct === null ? '<b>?</b> · 답 없음' : '<b>' + A.pct + '</b>%') + ' · 무게 ' + w + '%</span></div>' +
+    '<div class="tr"><i data-w="' + (A.pct || 0) + '"></i></div></div>';
+}
+const areaBars = res => AREA_ORDER.map(g => barHTML(g, res)).join('');
+function sigHTML(res) {
+  const chip = (i, cls) => '<li class="' + cls + '"><span aria-hidden="true">' + QS[i].o[3][1] + '</span>' + esc(QS[i].s) + (cls === 's3' ? ' <b>★</b>' : '') + '</li>';
+  const parts = [];
+  const got = res.strong.concat(res.seen);
+  parts.push('<h3>💗 보인 호감 신호 <small>' + got.length + '개</small></h3>' + (got.length ? '<ul class="sigs">' + res.strong.map(i => chip(i, 's3')).join('') + res.seen.map(i => chip(i, 's2')).join('') + '</ul>' : '<p class="muted small">아직 뚜렷한 신호가 없어요.</p>'));
+  if (res.miss.length) parts.push('<h3>🔍 아직 안 보인 신호 <small>' + res.miss.length + '개</small></h3><ul class="sigs">' + res.miss.map(i => chip(i, 's0')).join('') + '</ul>');
+  if (res.unk.length) parts.push('<h3>🤷 확인해 볼 신호 <small>' + res.unk.length + '개</small></h3><ul class="sigs">' + res.unk.map(i => chip(i, 'su')).join('') + '</ul>' +
+    '<p class="bnote">「잘 모르겠어요」로 답한 문항은 점수에서 뺐어요. 다음에 만날 때 살펴보고 다시 해 보세요.</p>');
+  return parts.join('') + '<p class="bnote">★ 표시는 가장 강하게 고른 신호예요.</p>';
+}
+function noteHTML(res, n) {
+  const out = [];
+  if (res.taken) out.push('<div class="help"><b>💔 ' + esc(fillN('{N이}', n)) + ' 연애 중이거나 다른 사람이 좋다고 말했다면</b>, 다른 신호가 많아도 편한 사람에게 하는 친절일 가능성이 커요. 그래서 호감도를 「편한 친구 사이」(44%)까지만 보여 드려요' +
+    (res.raw > res.p ? '(신호만 보면 ' + res.raw + '%)' : '') + '. 상황이 바뀌기 전까지는 마음을 아껴 두는 것도 방법이에요.</div>');
+  if (res.kind) out.push('<div class="help soft"><b>😇 누구에게나 친절한 사람일 수 있어요.</b> 연락과 반응은 좋은데 「나에게만」 하는 행동이 적어요. 썸인지 친절인지 가르는 건 다른 사람에게는 안 하는 행동이 있느냐예요.</div>');
+  if (res.conf === '낮음') out.push('<div class="help soft"><b>🤷 판단할 정보가 아직 적어요.</b> 16문항 중 ' + res.known + '문항만 답해서 결과가 흔들릴 수 있어요. 「확인해 볼 신호」를 살펴본 뒤 다시 해 보세요.</div>');
+  return out.join('');
+}
+function tipsHTML(res) {
+  const t = res.st.tips.slice();
+  if (res.weak && res.st.k !== 'go') t.splice(2, 0, WEAK_TIP[res.weak]);
+  return '<ol class="tips">' + t.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>';
+}
+function friendHTML(res, fr) {
+  if (!fr) return '';
+  return '<div class="vs"><div class="vp"><small>친구의 썸</small>' + heartArt(fr.p, fr.st.c) + '<b>' + fr.p + '%</b><span>' + fr.st.e + ' ' + fr.st.n + '</span></div><span class="vx">VS</span>' +
+    '<div class="vp me"><small>나의 썸</small>' + heartArt(res.p, res.st.c) + '<b>' + res.p + '%</b><span>' + res.st.e + ' ' + res.st.n + '</span></div>' +
+    '<p class="vl">' + (res.p === fr.p ? '두 사람 썸 온도가 똑같아요!' : (res.p > fr.p ? '내 쪽 썸이 ' + (res.p - fr.p) + '%p 더 뜨거워요 🔥' : '친구 쪽 썸이 ' + (fr.p - res.p) + '%p 더 뜨거워요 🔥')) + '</p></div>';
+}
+const fillBars = html => html.replace(/<i data-w="(\d+)"><\/i>/g, (m, w) => '<i style="width:' + Math.max(2, +w) + '%"></i>');
+function showResult(res, opt) {
+  opt = opt || {};
+  S.res = res; S.resDate = opt.date || ymd(new Date());
+  showOnly('res');
+  const c = $('resCard'), T = res.st;
+  c.style.setProperty('--agc', T.c);
+  $('rDate').textContent = fmtD(S.resDate);
+  $('rHero').innerHTML = heroHTML(res, fillN('{N의} 호감도', S.name));
+  $('rLadder').innerHTML = ladderHTML(res);
+  $('rDesc').innerHTML = '<p class="lsum">' + esc(T.d) + '</p>';
+  $('rNote').innerHTML = noteHTML(res, S.name);
+  $('rGap').innerHTML = friendHTML(res, opt.friend || S.friend);
+  $('rBars').innerHTML = areaBars(res);
+  $('rCtx').innerHTML = '<b>' + CTX[res.ctx].e + ' ' + CTX[res.ctx].n + '</b> — ' + esc(CTX[res.ctx].t) + ' <span class="conf">판단 근거 ' + res.known + '/16 · 믿을 만한 정도 <b>' + res.conf + '</b></span>';
+  $('rSig').innerHTML = sigHTML(res);
+  $('rTips').innerHTML = tipsHTML(res);
+  /* 같은 그 사람으로 지난번과 비교 */
+  const cmp = $('rCmp'), p = opt.prev;
+  if (p && !opt.saved) {
+    const pr = makeRes(p.a, p.c), dd = res.p - pr.p;
+    cmp.innerHTML = '지난번(' + fmtD(p.d) + ') ' + esc(nameOf(p.n)) + ' ' + pr.p + '% → 오늘 ' + res.p + '% · ' +
+      (dd > 0 ? '<span class="up">' + dd + '%p 올랐어요 📈</span>' : dd < 0 ? '<span class="dn">' + (-dd) + '%p 내려갔어요</span> — 그날 있었던 일에 따라 흔들리는 게 자연스러워요.' : '그대로예요.') +
+      (pr.st.k !== res.st.k ? ' 단계가 ' + pr.st.e + ' ' + pr.st.n + ' → ' + res.st.e + ' ' + josa(res.st.n, '으로', '로') + ' 바뀌었어요.' : '');
+    cmp.classList.remove('hide');
+  } else cmp.classList.add('hide');
+  /* 막대·하트는 다음 틀에서 채워야 움직임이 보인다 */
+  c.querySelectorAll('.tr i').forEach(i => { i.style.width = '0'; });
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    c.querySelectorAll('.tr i').forEach(i => { i.style.width = Math.max(2, +i.dataset.w) + '%'; });
+  }));
+  renderHist();
+  window.scrollTo(0, 0);
+  AD.sync();
+}
+
+/* ── 공유 ── 링크에는 16개 답(0~3·x)과 사이 종류만 싣는다. 그 사람 별명은 싣지 않는다
+   메신저가 뒤에 붙이는 ?fbclid=·&utm_·마침표가 있어도 열리게 끝은 $ 대신 (?![a-z0-9]) */
+function resultHash(res) { return '#r=' + res.ans.map(v => v === UNK ? 'x' : v).join('') + res.ctx; }
+function parseHash(h) {
+  const m = /^#r=([0-3x]{16})([swmfo])(?![a-z0-9])/.exec(h || '');
+  if (!m) return null;
+  return makeRes(m[1].split('').map(ch => ch === 'x' ? UNK : +ch), m[2]);
+}
+function resultText(res) {
+  return '💘 짝사랑·썸 호감도 테스트 결과\n' +
+    fillN('{N의}', S.name) + ' 호감도 ' + res.p + '% · ' + res.st.e + ' ' + res.st.n + '\n' +
+    AREA_ORDER.map(g => AREAS[g].n + ' ' + (res.area[g].pct === null ? '?' : res.area[g].pct + '%')).join(' · ') + '\n' +
+    (res.strong.length + res.seen.length ? '보인 신호: ' + res.strong.concat(res.seen).slice(0, 4).map(i => QS[i].s).join(', ') + '\n' : '') +
+    '너의 썸은 몇 %? 👉 ' + baseUrl() + resultHash(res);
+}
+function initShare() {
+  $('copyLink').addEventListener('click', () => { if (S.res) copyText(baseUrl() + resultHash(S.res), '결과 링크를 복사했어요. 그 사람 별명은 링크에 들어가지 않아요.'); });
+  $('copyText').addEventListener('click', () => { if (S.res) copyText(resultText(S.res), '결과 글을 복사했어요.'); });
+  $('saveImg').addEventListener('click', saveImage);
+  $('again').addEventListener('click', () => { showOnly('start'); window.scrollTo(0, 0); });
+  $('retry').addEventListener('click', () => { if (S.res) { S.ctx = S.res.ctx; pickCtx(S.ctx); $('nameIn').value = S.name; } startTest(); });
+  $('doneX').addEventListener('click', () => DONE.hide());
+  $('fGo').addEventListener('click', () => { history.pushState(null, '', baseUrl()); showOnly('start'); $('startCard').scrollIntoView({ block: 'start' }); });
+}
+/* 친구가 보낸 결과 — 내가 테스트를 마치면 두 사람 썸 온도를 나란히 보여 준다 */
+function showFriend(res) {
+  S.friend = res;
+  showOnly('friend');
+  $('fBody').innerHTML = '<div class="hero">' + heroHTML(res, '친구가 생각하는 그 사람의 호감도') + '</div>' +
+    '<p class="lsum">' + esc(res.st.d) + '</p>' +
+    '<div class="bars" style="margin-top:12px">' + fillBars(areaBars(res)) + '</div>' +
+    '<p class="lsum" style="margin-top:14px">나도 마음에 둔 사람을 떠올리며 해 보면 <b>두 사람의 썸 온도</b>를 나란히 보여 드려요.</p>';
+}
+
+/* ── 지난 결과(이 기기에만) ── */
+function hist() {
+  const h = store('hist');
+  return Array.isArray(h) ? h.filter(r => r && validAns(r.a) && CTX[r.c] && typeof r.d === 'string').map(r => ({ d: r.d, a: r.a, c: r.c, n: cleanName(r.n) })) : [];
+}
+function addHist(r) { const h = hist(); h.push(r); store('hist', h.slice(-30)); }
+function lastFor(n) { const h = hist().filter(r => r.n === cleanName(n)); return h[h.length - 1] || null; }
+function renderHist() {
+  const h = hist(), body = $('histBody');
+  $('histClear').classList.toggle('hide', !h.length);
+  if (!h.length) {
+    body.innerHTML = '<p class="muted small" style="margin:0">테스트를 마치면 날짜·별명·호감도가 이 기기에만 남아요. 같은 별명으로 다시 하면 썸이 얼마나 진행됐는지 비교해 줍니다.</p>';
+    return;
+  }
+  body.innerHTML = '<ul class="hist">' + h.slice(-6).reverse().map(r => {
+    const res = makeRes(r.a, r.c);
+    return '<li><span class="hd">' + fmtD(r.d).replace(/^\d{4}\. /, '') + '</span><span class="he" aria-hidden="true">' + res.st.e +
+      '</span><span class="hn">' + esc(nameOf(r.n)) + '</span><span class="hb"><i style="width:' + Math.max(3, res.p) + '%;background:' + res.st.c + '"></i></span><span class="hs">' + res.p + '%</span></li>';
+  }).join('') + '</ul><p class="muted small" style="margin:8px 0 0">최근 6번까지 보여 줍니다. 별명은 이 기기에만 있어요.</p>';
+}
+function initHist() {
+  $('histClear').addEventListener('click', () => {
+    if (!confirm('이 기기에 남은 지난 결과(별명 포함)를 모두 지울까요?')) return;
+    store('hist', []); renderHist(); showLast(); toast('지난 결과를 지웠어요.');
+  });
+  renderHist();
+}
+/* 옆 칸·안내 표 */
+function initSide() {
+  $('sideLadder').innerHTML = STAGES.slice().reverse().map(s => '<li style="--sc:' + s.c + '"><i aria-hidden="true">' + s.e + '</i><b>' + s.n + '</b><small>' + s.min + '%~</small></li>').join('');
+  $('sideKey').innerHTML = KEY_SIGNS.map(k => '<li><i aria-hidden="true">' + k[0] + '</i><span><b>' + k[1] + '</b><small>' + k[2] + '</small></span></li>').join('');
+  $('infoTbl').innerHTML = AREA_ORDER.map(g => '<tr><td><b>' + AREAS[g].e + ' ' + AREAS[g].long + '</b></td><td>' +
+    QS.filter(q => q.g === g).map(q => esc(q.s)).join(' · ') + '</td><td>' + CTX_ORDER.map(k => CTX[k].n + ' ' + CTX[k].w[AREA_ORDER.indexOf(g)] + '%').join('<br>') + '</td></tr>').join('');
+}
+
+/* 화면 고르기 */
+function showOnly(which) {
+  $('friendCard').classList.toggle('hide', which !== 'friend');
+  $('startCard').classList.toggle('hide', which !== 'start' && which !== 'friend');
+  $('qCard').classList.toggle('hide', which !== 'q');
+  $('resCard').classList.toggle('hide', which !== 'res');
+  if (which !== 'res') DONE.hide();
+  if (which === 'start') showLast();
+  AD.sync();
+}
+
+/* ════════════════════════════════════════════════════════════
+   결과 그림 (1080×1350 PNG) — 인스타·카톡에 올리기 좋은 세로 4:5
+   글꼴은 기기 글꼴(맑은 고딕·애플 SD 고딕)로 그린다. 그림 안에 주소는 넣지 않는다.
+   그 사람 별명은 그림에 넣지 않는다(친구에게 보여 줄 때 이름이 드러나지 않게)
+   ════════════════════════════════════════════════════════════ */
+const FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+const EMOJI = '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
+function rr(g, x, y, w, h, r) {
+  g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+function fitFont(g, t, weight, fs, maxW, min) {
+  do { g.font = weight + ' ' + fs + 'px ' + FONT + ',' + EMOJI; fs--; } while (g.measureText(t).width > maxW && fs > (min || 14));
+}
+async function drawResult(res, date) {
+  const W = 1080, H = 1350, cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const g = cv.getContext('2d');
+  const T = res.st;
+  const F = (w, s) => w + ' ' + s + 'px ' + FONT + ',' + EMOJI;
+  /* 바탕 */
+  const bg = g.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, T.soft); bg.addColorStop(1, '#fff7ed');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#fff'; rr(g, 60, 60, W - 120, H - 120, 44); g.fill();
+  g.strokeStyle = T.c + '55'; g.lineWidth = 3; g.stroke();
+
+  g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  g.fillStyle = '#be123c'; g.font = F('800', 34);
+  g.fillText('💘 짝사랑·썸 호감도 테스트', 120, 150);
+  g.fillStyle = '#7a8094'; g.font = F('700', 28); g.textAlign = 'right';
+  g.fillText(fmtD(date), W - 120, 150);
+  g.textAlign = 'left';
+
+  /* 하트 + 호감도 */
+  g.fillStyle = T.soft; rr(g, 120, 190, W - 240, 320, 30); g.fill();
+  const im = await svgImage(heartArt(res.p, T.c));
+  if (im) g.drawImage(im, 150, 215, 280, 269);
+  g.fillStyle = '#5d6275'; g.font = F('800', 32); g.fillText('그 사람의 호감도', 470, 270);
+  g.fillStyle = T.c; g.font = F('900', 150); g.fillText(String(res.p), 462, 420);
+  const pw = g.measureText(String(res.p)).width;
+  g.font = F('900', 64); g.fillText('%', 470 + pw, 420);
+  const bt = T.e + ' ' + T.n;
+  g.font = F('900', 32);
+  const bw = Math.min(W - 160 - 470, g.measureText(bt).width + 48);
+  g.fillStyle = T.c; rr(g, 470, 446, bw, 50, 25); g.fill();
+  g.fillStyle = '#fff'; fitFont(g, bt, '900', 32, bw - 44, 18); g.fillText(bt, 494, 482);
+
+  /* 다섯 단계 */
+  const ly = 548, lw = (W - 240) / 5;
+  STAGES.slice().reverse().forEach((s, i) => {
+    const on = s.k === T.k, x = 120 + i * lw;
+    g.fillStyle = on ? s.c : '#eef0f5'; rr(g, x + 4, ly, lw - 8, 70, 18); g.fill();
+    g.textAlign = 'center';
+    g.font = F('400', 30); g.fillText(s.e, x + lw / 2, ly + 44);
+    g.fillStyle = on ? s.c : '#7a8094'; fitFont(g, s.n, on ? '900' : '700', 22, lw - 10, 14); g.fillText(s.n, x + lw / 2, ly + 104);
+    g.textAlign = 'left';
+  });
+
+  /* 네 갈래 막대 */
+  g.fillStyle = '#22202a'; g.font = F('900', 32); g.fillText('어디서 호감이 보였을까?', 120, 712);
+  AREA_ORDER.forEach((k, i) => {
+    const y = 742 + i * 66, A = res.area[k], v = A.pct, bw2 = W - 380 - 230;
+    g.fillStyle = '#22202a'; g.font = F('800', 30); g.textAlign = 'left';
+    g.fillText(AREAS[k].e + ' ' + AREAS[k].n, 130, y + 30);
+    g.fillStyle = '#eef0f5'; rr(g, 380, y + 6, bw2, 30, 15); g.fill();
+    if (v !== null) { g.fillStyle = AREAS[k].c; rr(g, 380, y + 6, Math.max(30, bw2 * v / 100), 30, 15); g.fill(); }
+    g.fillStyle = '#22202a'; g.font = F('900', 30); g.textAlign = 'right'; g.fillText(v === null ? '?' : v + '%', W - 130, y + 31); g.textAlign = 'left';
+  });
+
+  /* 보인 신호 */
+  const sy = 1022;
+  g.fillStyle = '#fff1f2'; rr(g, 120, sy, W - 240, 190, 26); g.fill();
+  g.fillStyle = '#9f1239'; g.font = F('800', 28); g.fillText('💗 보인 호감 신호 ' + (res.strong.length + res.seen.length) + '개', 150, sy + 52);
+  const got = res.strong.concat(res.seen).slice(0, 4);
+  g.fillStyle = '#22202a';
+  if (!got.length) { g.font = F('700', 28); g.fillText('아직 뚜렷한 신호가 없어요 — 지금부터 쌓아 가요', 150, sy + 110); }
+  got.forEach((i, j) => {
+    const x = 150 + (j % 2) * 390, y = sy + 104 + Math.floor(j / 2) * 54;
+    const t = QS[i].o[3][1] + ' ' + QS[i].s + (res.strong.indexOf(i) >= 0 ? ' ★' : '');
+    fitFont(g, t, '800', 28, 370, 18); g.fillText(t, x, y);
+  });
+
+  /* 아래 */
+  g.fillStyle = '#7a8094'; g.font = F('700', 24); g.textAlign = 'center';
+  g.fillText('재미로 보는 테스트예요 · 그 사람 마음은 그 사람만 알아요', W / 2, 1262);
+  return cv;
+}
+async function saveImage() {
+  if (!S.res) return;
+  try {
+    const cv = await drawResult(S.res, S.resDate);
+    const blob = await canvasBlob(cv, 'image/png');
+    const name = 'crush_test_' + S.resDate.replace(/-/g, '') + '.png';
+    window.__lastFile = { name, size: blob.size };
+    download(blob, name);
+    DONE.show('결과 그림(' + name + ')을 저장했어요.', [
+      '휴대폰은 <b>다운로드</b> 또는 <b>파일</b> 앱에서 찾을 수 있어요. 사진첩에 넣으려면 그림을 열어 「이미지 저장」을 누르세요.',
+      '그림과 결과 링크에는 그 사람 별명이 들어가지 않아요. 친구에게 보여 줘도 누구인지 드러나지 않아요.'
+    ]);
+  } catch (e) {
+    toast('그림을 만들지 못했어요. 결과 글 복사를 써 주세요.', 4200);
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   그림 — 하트 게이지(호감도만큼 아래부터 차오른다)
+   같은 id 의 clipPath·그라데이션이 숨은 카드 안에 먼저 있으면 크롬이 다른 곳 그림을 비워 그린다
+   → 그릴 때마다 id 에 번호를 붙인다
+   ════════════════════════════════════════════════════════════ */
+const HEART = 'M50 88 C22 68 6 52 6 33 C6 18 17 8 30 8 C39 8 46 13 50 21 C54 13 61 8 70 8 C83 8 94 18 94 33 C94 52 78 68 50 88Z';
+let artSeq = 0;
+function heartArt(p, c, opt) {
+  opt = opt || {};
+  const id = 'hg' + (++artSeq);
+  const y = 88 - (80 * clamp(p, 0, 100) / 100);
+  return '<svg class="heart" viewBox="0 0 100 96" aria-hidden="true"><defs><clipPath id="' + id + 'c"><path d="' + HEART + '"/></clipPath>' +
+    '<linearGradient id="' + id + 'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c + '" stop-opacity=".78"/><stop offset="1" stop-color="' + c + '"/></linearGradient></defs>' +
+    '<path d="' + HEART + '" class="hb0"/>' +
+    '<g clip-path="url(#' + id + 'c)"><rect class="hf" x="0" y="' + y.toFixed(1) + '" width="100" height="96" fill="url(#' + id + 'g)"/>' +
+    '<path class="hw" d="M-10 ' + y.toFixed(1) + ' q15 -5 30 0 t30 0 t30 0 t30 0 v6 h-120z" fill="' + c + '" opacity=".35"/></g>' +
+    '<path d="' + HEART + '" fill="none" stroke="' + c + '" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M24 22 q-8 6 -8 16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>' +
+    (opt.label ? '<text x="50" y="52" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="20" fill="' + (p >= 48 ? '#fff' : c) + '">' + Math.round(p) + '%</text>' : '') +
+    '</svg>';
+}
+/* 결과 그림(캔버스)에 쓰려고 SVG 를 그림으로 바꿔 둔다 */
+function svgImage(svg) {
+  return new Promise(res => {
+    const im = new Image();
+    im.onload = () => res(im); im.onerror = () => res(null);
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="384" ').replace(/class="hb0"/, 'fill="#fff"'));
+  });
+}
+
+/* ════════════════════════════════════════════════════════════
+   인앱 브라우저 (네이버·카카오톡 앱 안에서 열었을 때)
+
+   앱 안 화면은 OS 가 주는 WebView 인데 내려받기 기능이 없다. blob: 주소를 넘기면
+   아무 일도 일어나지 않고 끝난다(카카오 공식 안내: a[download] 는 안드로이드만,
+   iOS 는 data: 주소 방식). 서버가 없는 도구라 응답 헤더로 내려줄 수도 없다.
+     ① 저장은 blob: 대신 data: 주소로 시도한다
+     ② 시작하기 전에 창을 띄워 브라우저를 옮기게 한다 — 다 쓰고 나서 옮기면
+        내용을 다시 써야 한다(내용은 그 탭에만 보관)
+     ③ 아이폰은 사파리를 강제로 열 수 없어 주소 복사 + 메뉴 안내로 간다
+   ════════════════════════════════════════════════════════════ */
+const UA = navigator.userAgent || '';
+const IA = {
+  naver: /NAVER\(inapp/i.test(UA),
+  kakao: /KAKAOTALK/i.test(UA),
+  line: /\bLine\//i.test(UA),
+  ios: /iPhone|iPad|iPod/i.test(UA),
+  android: /Android/i.test(UA)
+};
+IA.on = IA.naver || IA.kakao || IA.line ||
+  /Instagram|FBAN|FBAV|FB_IAB|DaumApps|everytimeApp|band\/|KAKAOSTORY/i.test(UA) ||
+  (IA.android && /;\s*wv\)/i.test(UA));   /* 안드로이드 WebView 표시 */
+
+/* 다른 브라우저로 넘기기. 앱마다 길이 달라 순서대로 고른다 */
+function externalUrl() {
+  const url = location.href;
+  if (IA.kakao) return 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+  if (IA.line) return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'openExternalBrowser=1';
+  /* 안드로이드는 크롬을 직접 연다. 크롬이 없으면 fallback 주소로 되돌아온다 */
+  if (IA.android) return 'intent://' + url.replace(/^https?:\/\//i, '') +
+    '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+  return '';          /* 아이폰은 사파리를 강제로 열 수 없다 */
+}
+function copyAddr(guide) {
+  const url = location.href;
+  const done = () => toast(guide ? '주소를 복사했습니다. 사파리를 열고 붙여 넣거나, 오른쪽 아래 메뉴에서 「다른 브라우저로 열기」를 누르세요.' : '주소를 복사했습니다.', 5200);
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, () => fallbackCopy(url, done)); return; }
+  } catch (e) { /* 아래로 */ }
+  fallbackCopy(url, done);
+}
+function fallbackCopy(text, done) {
+  const t = document.createElement('textarea');
+  t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0';
+  document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+  try { document.execCommand('copy'); done(); } catch (e) { toast('주소를 길게 눌러 복사해 주세요.', 4200); }
+  t.remove();
+}
+/* 앱 안에서는 blob: 이 통하지 않아 data: 주소로 바꿔 넘긴다.
+   data: 는 문자열이라 너무 크면 앱이 통째로 거부한다 — 상한을 둔다 */
+function downloadInApp(blob, name) {
+  const how = () => '위쪽 「' + $('iaGo').textContent + '」를 눌러 주세요.';
+  if (blob.size > 10 * 1024 * 1024) { toast('앱 안에서는 10MB가 넘는 파일을 저장할 수 없습니다. ' + how(), 5600); return; }
+  const go = href => {
+    const a = document.createElement('a');
+    a.href = href; a.download = name; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  const fr = new FileReader();
+  fr.onload = () => { try { go(fr.result); } catch (e) { /* 안내로 넘어간다 */ } };
+  fr.onerror = () => toast('앱 안에서는 저장이 막혀 있습니다. ' + how(), 5200);
+  fr.readAsDataURL(blob);
+}
+/* 앱 안에서 열렸으면 작성을 막고 창을 띄운다.
+   띠만 띄워 두면 다 채운 뒤에야 저장이 안 되는 걸 알게 되는데,
+   입력은 그 탭에만 있어서 브라우저를 옮기는 순간 처음부터 다시 써야 한다 */
+function initInApp() {
+  if (!IA.on) return;
+  const app = IA.naver ? '네이버 앱' : IA.kakao ? '카카오톡' : IA.line ? '라인' : '앱';
+  const copyOnly = IA.ios && !IA.kakao && !IA.line;   /* 아이폰은 사파리를 강제로 열 수 없다 */
+  /* 카카오·라인은 앱의 자체 통로(kakaotalk:// · openExternalBrowser)로 기본 브라우저가 열린다.
+     크롬을 콕 집어 여는 것은 안드로이드 intent:// 뿐이라 단추 문구와 순서를 나눈다 */
+  const chromeIntent = IA.android && !IA.kakao && !IA.line;
+
+  document.body.classList.add('inapp');
+  $('iaMsg').textContent = app + ' 안에서는 결과 그림 저장이 안 될 수 있어요.';
+  $('doneInapp').classList.remove('hide');
+
+  $('iaDesc').innerHTML = '<b>' + app + '</b> 안에서 열렸습니다. 테스트와 결과 링크 복사는 그대로 되지만, ' +
+    '<b>결과 그림 저장이 되지 않을 수 있고</b> 지난 결과 기록도 이 앱 안에만 남습니다.';
+  const steps = copyOnly
+    ? ['아래 <b>주소 복사</b>를 누르세요.',
+       '오른쪽 아래 <b>메뉴</b>에서 「다른 브라우저로 열기」를 누르거나, <b>사파리</b> 주소창에 붙여 넣으세요.']
+    : chromeIntent
+      ? ['아래 <b>크롬에서 열기</b>를 누르세요.',
+         '크롬이 없으면 오른쪽 위 <b>메뉴</b>에서 「다른 브라우저로 열기」를 누르세요.']
+      : ['아래 <b>다른 브라우저로 열기</b>를 누르세요.',
+         '열리지 않으면 ' + (IA.ios ? '화면의' : '오른쪽 위') + ' <b>메뉴</b>에서 「다른 브라우저로 열기」를 누르세요.'];
+  $('iaSteps').innerHTML = steps.map(s => '<li>' + s + '</li>').join('');
+  const label = copyOnly ? '주소 복사' : chromeIntent ? '크롬에서 열기' : '다른 브라우저로 열기';
+  $('iaGo').textContent = label;
+  $('iaGo2').textContent = label;
+  $('doneGo').textContent = label;
+  $('iaSub').textContent = copyOnly
+    ? '사파리에 붙여 넣거나, 오른쪽 아래 메뉴에서 「다른 브라우저로 열기」를 누르세요.'
+    : '테스트와 결과 링크 복사는 그대로 돼요. 그림을 저장하려면 브라우저를 옮겨 주세요.';
+
+  /* 윗머리 띠를 ✕ 로 닫았으면 새로 고쳐도 띠는 다시 띄우지 않는다 */
+  let hidden = false;
+  try { hidden = sessionStorage.getItem('crush_test.iahide') === '1'; } catch (e) { /* 무시 */ }
+  if (hidden) document.body.classList.remove('inapp');
+  /* 테스트는 앱 안에서도 된다 — 막는 창은 띄우지 않고, 그림 저장은 data: 주소로 돌려 받는다(downloadInApp) */
+}
+/* 창이 떠 있는 동안에는 뒤쪽 입력칸을 아예 만지지 못하게 한다 */
+function lockInApp(on) {
+  document.body.classList.toggle('ia-lock', on);
+  const w = document.querySelector('.wrap');
+  if (on) w.setAttribute('inert', ''); else w.removeAttribute('inert');
+  if (!on) $('iaModal').blur();
+}
+/* 아이폰에서 주소를 복사했으면 창 안에서 바로 알려 준다 — 토스트는 창 위에 잠깐 떴다 사라진다 */
+function iaCopied() {
+  $('iaDesc').innerHTML = '주소를 <b>복사했습니다.</b> 이제 <b>사파리</b>를 열고 주소창에 붙여 넣으세요.';
+  $('iaSteps').innerHTML = '<li>홈 화면에서 <b>사파리</b>를 엽니다.</li>' +
+    '<li>주소창을 길게 눌러 <b>붙여넣기</b> 하세요.</li>' +
+    '<li>또는 이 화면 오른쪽 아래 <b>메뉴</b> → 「다른 브라우저로 열기」.</li>';
+}
+
+/* ════════════════════════════════════════════════════════════
+   광고 (카카오 애드핏) — 자리는 여기 한 곳에서만 만든다
+   · 한 화면 3곳 (애드핏 운영정책: 한 페이지 4개 초과 게재 금지 · 본문 320×100 은 두지 않는다)
+     모바일 ① 맨 위 320×50 ② 저장 완료 카드 300×250 ③ 하단 오버형 320×50
+     PC     ① 맨 위 320×50 ② 옆 칸 맨 위(지난 결과 위) 320×50 ③ 저장 완료 카드 300×250
+   · ins 는 자리마다 미리 만들어 두고 ba.min.js 는 맨 끝에 한 번만 부른다 —
+     애드핏 로더는 자기가 뜰 때 있는 ins 만 읽어서, 뒤늦게 넣은 ins 는 빈 채로 남는다
+   · 시작·문항·결과 카드가 화면에 있는 동안, 앱 안 안내 창을 띄운 동안에는 오버형을 내려 둔다
+     (핵심 행동 중 광고 노출 금지 · 단추 옆 오클릭 방지)
+   · 저장 완료 광고는 창으로 덮지 않고 본문에 카드로 펼친다(「콘텐츠를 덮거나 가리는 영역에 광고 배치 금지」)
+   · 앱 안에서 막는 창이 떠 있으면 오버형을 올리지 않는다
+   ※ 단위 ID 는 애드핏에서 크기별로 따로 발급받아 아래 units 에만 적으면 된다.
+     DAN-XXXX… 로 남아 있는 자리는 점선 자리표시자만 그리고 요청은 보내지 않는다.
+     같은 ID 를 한 화면에 함께 뜨는 두 자리에 쓰면 두 번 노출되어 정책 위반이다. */
+const AD = {
+  /* 애드핏 배너 크기는 160×600 · 250×250 · 300×250 · 320×100 · 320×50 · 728×90 뿐인데,
+     이 도구는 그중 휴대폰에서도 들어가는 320×50 · 300×250 만 쓴다 */
+  units: {
+    /* 2026-12-17 NK2 가 단위 200개 한도에 차서, 사용자 결정으로 NK2 의 공통 단위(top·side_pc·done·anchor)를 여러 도구가 함께 쓴다 */
+    top:     { id: 'DAN-iqriIsImjUgXfTNf', w: 320, h: 50 },   /* 맨 위 · 모바일과 PC 크기가 같아 하나로 겸한다 */
+    side_pc: { id: 'DAN-bw9wMeKLR8jGkCwO', w: 320, h: 50 },   /* PC 옆 칸 맨 위(지난 결과 위) */
+    done:    { id: 'DAN-q3Y01x2Nm2smtG9V', w: 300, h: 250 },  /* 저장 완료 카드 */
+    anchor:  { id: 'DAN-rleDBrRRmQsRIal5', w: 320, h: 50 }    /* 모바일 하단 오버형 */
+  },
+
+  iframeOk: true,   /* iframe 안에서도 띄운다(다른 도구들과 같게). 끄려면 false */
+  popup: true,      /* 저장 완료 카드 */
+  overlay: true,    /* 하단 오버형 */
+  init() {
+    if (this.started) return;
+    this.started = true;
+    this.off = window.top !== window.self && !this.iframeOk;
+    this.pc = window.matchMedia('(min-width:980px)').matches;
+    if (this.off) { document.body.classList.add('no-ad'); return; }  /* 빈 자리가 남지 않게 접는다 */
+    this.put($('ad-top'), 'top');
+    if (this.pc) this.put($('ad-side'), 'side_pc');
+    /* 숨어 있는 자리(하단 오버형·저장 완료 카드)는 화면에 나온 다음에 부른다 —
+       안 보이는 동안 부르면 보는 사람 없이 노출만 잡히고, 애드핏도 「노출수를 인위적으로 늘리는 수단」을 금지한다 */
+    this.load();
+  },
+  /* 자리에 ins 를 만들어 둔다. 단위 ID 를 아직 안 넣었으면 점선 자리만 그리고 요청은 보내지 않는다.
+     높이는 min-height 로 — 내려온 광고가 적어 놓은 높이보다 길어도 잘리지 않게 */
+  put(box, key, preload) {
+    const u = this.units[key];
+    if (!box || !u || box.dataset.ad) return;
+    if (document.querySelectorAll('ins.kakao_ad_area').length >= 4) return;
+    box.dataset.ad = key;
+    box.style.width = u.w + 'px';
+    if (/XXXX/.test(u.id)) { box.style.height = u.h + 'px'; box.innerHTML = '<div class="ad-ph">광고 ' + u.w + ' × ' + u.h + '</div>'; return; }
+    box.style.minHeight = u.h + 'px';
+    /* 광고가 안 내려오면 빈 칸이 남는다 — 공식 콜백으로 접는다. 단위가 여럿이면 이름이 서로 달라야 한다 */
+    const fail = 'adNone_' + key;
+    window[fail] = () => {
+      box.classList.add('ad-none');
+      if (key === 'anchor') { this.closed = true; this.sync(); }
+      if (key === 'done') { const w = $('doneAd'); if (w) w.classList.add('ad-none'); }
+    };
+    const ins = document.createElement('ins');
+    ins.className = 'kakao_ad_area'; ins.style.display = 'none';
+    ins.setAttribute('data-ad-unit', u.id);
+    ins.setAttribute('data-ad-width', String(u.w));
+    ins.setAttribute('data-ad-height', String(u.h));
+    ins.setAttribute('data-ad-onfail', fail);
+    /* preload 를 켜면 애드핏이 「보이는 자리인가」 검사를 건너뛰고 0.7초마다 도는
+       preload 차례에 그려 넣는다 — 방금 펼친 자리를 바로 채우려고 쓴다 */
+    if (preload) ins.setAttribute('data-ad-preload', 'Y');
+    box.appendChild(ins);
+    this.need = true;
+  },
+  /* 숨어 있던 자리를 화면에 내놓은 뒤에 부른다. 기다리지 않게 render 도 한 번 찔러 준다 */
+  show(box, key) {
+    if (this.off || !this.started || !box || box.dataset.ad) return;
+    this.put(box, key, true);
+    this.load();
+    try {
+      const ins = box.querySelector('ins');
+      if (ins && window.adfit && typeof window.adfit.render === 'function') window.adfit.render(ins);
+    } catch (e) { /* 안 되면 0.7초 뒤 preload 차례가 채운다 */ }
+  },
+  load() {
+    if (!this.need || this.loaded) return;
+    this.loaded = true;
+    const s = document.createElement('script');
+    s.type = 'text/javascript'; s.async = true;
+    s.src = 'https://t1.kakaocdn.net/kas/static/ba.min.js';
+    document.body.appendChild(s);
+  },
+  onScreen(el) {
+    if (!el || el.classList.contains('hide')) return false;
+    const r = el.getBoundingClientRect();
+    return r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
+  },
+  /* 하단 오버형 — 아래쪽 안내 글(썸 구별법·호감 신호 표·고백 타이밍·계산법·자주 묻는 질문)을 읽는 구간에서만 올라온다.
+     시작·문항·결과·완료 카드 가운데 하나라도 화면에 보이면 내린다. 앱 안 안내 창이 떠 있어도 내린다 */
+  sync() {
+    if (this.off || this.pc || !this.overlay || !this.started) return;
+    const modal = document.body.classList.contains('ia-lock');
+    const ae = document.activeElement;
+    const typing = !!(ae && ae.closest && ae.closest('#main') &&
+      (/^(SELECT|TEXTAREA)$/.test(ae.tagName) || (ae.tagName === 'INPUT' && !/^(checkbox|radio|button|file|range|color)$/.test(ae.type))));
+    const working = WORK_CARDS.some(id => this.onScreen($(id)));
+    const show = !this.closed && !modal && !typing && !working && window.scrollY > 320;
+    const was = document.body.classList.contains('anch');
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    $('anchor').classList.toggle('on', show);
+    document.body.classList.toggle('anch', show);
+    /* 이미 맨 아래였으면 늘어난 여백만큼 다시 내려 마지막 줄이 바에 가리지 않게 */
+    if (show && !was && atBottom) window.scrollTo(0, document.documentElement.scrollHeight);
+    if (show) this.show($('ad-anchor'), 'anchor');
+  },
+  /* 결과 그림을 저장하면 완료 카드를 펼치고 그쪽을 보여 준다 — 창으로 덮지 않는다 */
+  done(msg, steps) {
+    $('doneMsg').textContent = msg;
+    $('doneSteps').innerHTML = (steps || []).map(x => '<li>' + x + '</li>').join('');
+    $('doneCard').classList.remove('hide');
+    if (this.popup && !this.off) this.show($('ad-done'), 'done');
+    clearTimeout(this.goT);
+    this.goT = setTimeout(() => { $('doneCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); this.sync(); }, 250);
+  },
+  hideDone() { $('doneCard').classList.add('hide'); this.sync(); }
+};
+/* 오버형을 내려 두는 카드 — 시작·문항·결과·친구 결과·저장 완료. 답을 고르거나 결과를 보는 동안에는 광고를 올리지 않는다 */
+const WORK_CARDS = ['startCard', 'qCard', 'resCard', 'friendCard', 'doneCard'];
+/* 저장 완료 카드 — 화면 코드(j05)는 DONE 으로 부른다 */
+const DONE = { show: (msg, steps) => AD.done(msg, steps), hide: () => AD.hideDone() };
+
+/* ════════════════════════════════════════════════════════════
+   시작 — 주소의 # 뒤를 보고 화면을 고른다
+     #r=3201x…s   친구가 보낸 결과(16개 답 0~3·x + 사이 종류 s/w/m/f/o)
+     그 밖          시작 화면
+   ════════════════════════════════════════════════════════════ */
+function goExternal() {
+  const u = externalUrl();
+  if (u) location.href = u; else { copyAddr(true); iaCopied(); }
+}
+function route() {
+  const h = location.hash || '';
+  $('toast').classList.remove('show');
+  if (/^#r=/.test(h)) {
+    const res = parseHash(h);
+    if (res) { showFriend(res); return 'friend'; }
+    showOnly('start');
+    toast('결과 링크가 잘렸거나 바뀌었어요. 테스트를 직접 해 보세요.', 5200);
+    return 'bad';
+  }
+  showOnly('start');
+  return 'start';
+}
+function init() {
+  initInApp();
+  initStart();
+  initQ();
+  initShare();
+  initSide();
+  initHist();
+  route();
+  window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+
+  $('iaGo').addEventListener('click', goExternal);
+  $('iaGo2').addEventListener('click', goExternal);
+  $('doneGo').addEventListener('click', goExternal);
+  $('iaStay').addEventListener('click', () => lockInApp(false));
+  $('iaX').addEventListener('click', () => { document.body.classList.remove('inapp'); try { sessionStorage.setItem('crush_test.iahide', '1'); } catch (e) { /* 무시 */ } });
+
+  const adSync = () => AD.sync();
+  window.addEventListener('scroll', adSync, { passive: true });
+  window.addEventListener('resize', adSync);
+  document.addEventListener('focusin', adSync);
+  document.addEventListener('focusout', () => setTimeout(adSync, 60));
+  $('anchorX').addEventListener('click', () => { AD.closed = true; AD.sync(); });
+  if (IA.on) $('doneInapp').classList.remove('hide');
+  AD.init();
+}
+window.addEventListener('error', e => { (window.__errs = window.__errs || []).push(String(e.message)); });
+init();
+</script>
+</body>
+</html>
