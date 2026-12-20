@@ -780,6 +780,8 @@ const STAGES = [
 const stageOf = p => STAGES.find(s => p >= s.min);
 
 /* 가장 낮은 갈래를 채우는 법 */
+// 「호감이 싹트는 중」 첫 팁(대화 횟수 늘리기)은 연락 갈래가 이미 높으면 맞지 않아 이 문장으로 바꾼다
+const CT_OK_TIP = '대화는 이미 잘 통하고 있어요. 대화에서 나온 이야기(가 보고 싶은 곳·좋아하는 것)를 짧은 약속으로 이어 보세요.';
 const WEAK_TIP = {
   ct: '연락 신호가 가장 약해요. 「이거 봤어?」처럼 짧고 답하기 쉬운 말로 대화를 열고, 답이 오는 속도와 길이를 보세요.',
   bd: '눈빛·몸짓 신호가 가장 약해요. 만났을 때 눈이 마주치는지, 내 쪽으로 오는지 살펴보세요. 만날 일이 적다면 만날 기회부터 만들어요.',
@@ -990,6 +992,7 @@ function noteHTML(res, n) {
 }
 function tipsHTML(res) {
   const t = res.st.tips.slice();
+  if (res.st.k === 'sprout' && res.area.ct.pct !== null && res.area.ct.pct >= 75) t[0] = CT_OK_TIP;
   if (res.weak && res.st.k !== 'go') t.splice(2, 0, WEAK_TIP[res.weak]);
   return '<ol class="tips">' + t.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>';
 }
